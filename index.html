@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="theme-color" content="#2671EA">
+<title>SKIN DOC — 피부질환 경과 체크</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --p:#2671EA;--pd:#1A5BC7;--ps:rgba(38,113,234,.12);
+  --l1:#9CC0F5;--l2:#5393FF;--l3:#2671EA;      /* 로고 3단 = 경과 시간축 */
+  --sf:#F8FAFC;--hl:#E2E8F0;--hls:#EEF2F7;
+  --id:#0F172A;--ink:#1F2937;--sl:#64748B;--st:#94A3B8;
+  --ok:#10B981;--att:#F59E0B;--crit:#EF4444;
+}
+html,body{width:100%;height:100%;overflow:hidden}
+body{
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;
+  word-break:keep-all;
+  background:
+    radial-gradient(circle at 18% 12%,rgba(38,113,234,.16),transparent 34%),
+    radial-gradient(circle at 82% 88%,rgba(156,192,245,.20),transparent 32%),
+    #E7EBF1;
+}
+#page{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+#device{
+  width:402px;height:min(874px,calc(100vh - 40px));max-height:874px;
+  position:relative;background:#fff;border-radius:52px;overflow:hidden;isolation:isolate;
+  box-shadow:0 36px 90px rgba(15,23,42,.30),0 0 0 1.5px rgba(15,23,42,.18),inset 0 0 0 1px rgba(255,255,255,.75);
+  -ms-overflow-style:none;scrollbar-width:none;flex:0 0 auto;
+}
+#device::-webkit-scrollbar{display:none}
+#di{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:126px;height:36px;
+  background:#000;border-radius:20px;z-index:500;pointer-events:none}
+
+/* SCREENS */
+.scr{position:absolute;inset:0;width:100%;height:100%;display:none;flex-direction:column;
+  background:#fff;overflow:hidden;transform:translateX(100%);will-change:transform}
+.scr.on{display:flex;transform:translateX(0);z-index:10}
+.s-top{height:59px;flex-shrink:0}
+.s-bot{height:34px;flex-shrink:0}
+.scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;padding-bottom:88px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.px16{padding-left:16px;padding-right:16px}
+
+/* APP BAR */
+.abar{height:50px;display:flex;align-items:center;padding:0 8px;background:#fff;
+  border-bottom:1px solid rgba(226,232,240,.9);flex-shrink:0;gap:4px}
+.abar-title{flex:1;text-align:center;font-size:16px;font-weight:700;color:var(--id)}
+.ibtn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:var(--sf);
+  border-radius:50%;border:none;cursor:pointer;color:var(--ink);flex-shrink:0;
+  box-shadow:inset 0 0 0 1px rgba(226,232,240,.75);transition:background .12s,transform .1s}
+.ibtn:active{background:var(--hls);transform:scale(.94)}
+.ibtn svg{width:20px;height:20px}
+
+/* TAB BAR */
+.tabs{position:absolute;bottom:0;left:0;right:0;height:58px;display:flex;z-index:900;
+  background:#fff;border-top:1px solid var(--hls);box-shadow:0 -8px 24px rgba(15,23,42,.06)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  cursor:pointer;border:none;background:none;color:var(--st);font-family:inherit;transition:color .15s}
+.tab.on{color:var(--p)}
+.tab svg{width:22px;height:22px}
+.tl{font-size:10.5px;font-weight:700;letter-spacing:-.02em}
+
+/* LOGO */
+.logo{display:inline-flex;align-items:center;gap:.5em;line-height:1;white-space:nowrap}
+.logo svg{height:.72em;width:auto;display:block;overflow:visible}
+.logo .wm{font-weight:800;letter-spacing:-.03em;font-size:1.05em;color:var(--id)}
+.logo .wm i{font-style:normal;color:var(--p)}
+.logo-w .wm{color:#fff}
+
+/* BUTTONS */
+.btn{border:none;border-radius:9999px;font-family:inherit;font-size:15px;font-weight:700;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform .1s,background .12s;letter-spacing:-.02em}
+.btn:active{transform:scale(.98)}
+.btn svg{width:18px;height:18px}
+.btn-p{background:var(--p);color:#fff;padding:15px 24px;width:100%;box-shadow:0 10px 22px rgba(38,113,234,.22)}
+.btn-p:active{background:var(--pd)}
+.btn-g{background:#fff;color:#334155;border:1.5px solid var(--hl);padding:13px 22px;width:100%}
+.btn-crit{background:var(--crit);color:#fff;padding:15px 24px;width:100%;box-shadow:0 10px 22px rgba(239,68,68,.22)}
+.btn:disabled{background:var(--hls);color:var(--st);box-shadow:none;cursor:default}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;
+  line-height:1.45;border-radius:9999px;padding:4px 10px;letter-spacing:-.01em}
+.bdg-p{background:var(--ps);color:var(--p)}
+.bdg-ok{background:rgba(16,185,129,.12);color:var(--ok)}
+.bdg-att{background:rgba(245,158,11,.14);color:#B45309}
+.bdg-crit{background:rgba(239,68,68,.12);color:var(--crit)}
+.bdg-n{background:var(--sf);color:var(--sl)}
+
+/* STEP BAR */
+.stepbar{display:flex;align-items:center;padding:12px 16px 8px;gap:6px;flex-shrink:0}
+.sdot{width:8px;height:8px;border-radius:50%;background:var(--hls);transition:.25s}
+.sdot.on{background:var(--p);width:24px;border-radius:4px}
+.sdot.done{background:rgba(38,113,234,.35)}
+.step-lbl{margin-left:auto;font-size:12px;color:var(--sl);font-weight:600}
+
+/* CARDS */
+.card{background:#fff;border-radius:18px;border:1px solid var(--hls);padding:18px;
+  box-shadow:0 6px 18px rgba(15,23,42,.035)}
+.card-soft{background:var(--sf);border:1px solid var(--hls);border-radius:20px;padding:18px}
+.sh{font-size:13px;font-weight:800;color:var(--sl);padding:18px 0 10px;letter-spacing:-.02em}
+.hero{border-radius:28px;padding:22px;position:relative;overflow:hidden;cursor:pointer;
+  background:linear-gradient(145deg,#0F172A 0%,#1E3A8A 58%,#2671EA 100%);
+  box-shadow:0 14px 32px rgba(38,113,234,.25)}
+.hero-inner{position:relative;z-index:1}
+.info-banner{display:flex;gap:8px;padding:12px 14px;background:var(--sf);border:1px solid var(--hl);
+  border-radius:14px;align-items:flex-start}
+.info-banner-text{font-size:12px;color:var(--sl);line-height:1.55;font-weight:500;letter-spacing:-.02em}
+.secure-chip{display:flex;align-items:center;gap:8px;background:#F0F4FF;
+  border:1px solid rgba(38,113,234,.15);border-radius:12px;padding:12px 14px}
+.secure-txt{font-size:12.5px;color:var(--p);font-weight:600;letter-spacing:-.01em}
+
+/* STAT */
+.stat-row{display:flex;gap:8px}
+.stat-card{flex:1;background:#fff;border-radius:16px;border:1px solid var(--hls);padding:14px 8px;
+  text-align:center;box-shadow:0 6px 18px rgba(15,23,42,.035)}
+.stat-val{font-size:20px;font-weight:800;color:var(--p);letter-spacing:-.03em}
+.stat-lbl{font-size:11px;color:var(--sl);margin-top:3px;font-weight:600}
+
+/* 회차 진행 dots */
+.session-bar{display:flex;gap:5px}
+.session-bar i{flex:1;height:7px;border-radius:4px;background:var(--hls)}
+
+/* 문진 (레퍼런스 qchip 계승) */
+.qsection{padding:18px;margin:0 16px 12px;background:#fff;border:1px solid var(--hls);
+  border-radius:22px;box-shadow:0 6px 18px rgba(15,23,42,.035)}
+.qsection:first-of-type{margin-top:14px}
+.qsection-title{font-size:14px;font-weight:800;color:#111827;margin-bottom:14px;
+  letter-spacing:-.02em;display:flex;align-items:center;gap:7px}
+.qsection-title::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--p);
+  box-shadow:0 0 0 4px var(--ps);flex-shrink:0}
+.qsection-title .ans{margin-left:auto;font-size:12px;font-weight:700;color:var(--st)}
+.qsection-title .ans.set{color:var(--p)}
+.qchip-grid{display:grid;gap:8px}
+.cols-2{grid-template-columns:repeat(2,1fr)}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+.cols-4{grid-template-columns:repeat(4,1fr)}
+.qchip{height:42px;border:1.4px solid #E1E7EF;border-radius:9999px;background:#fff;color:#334155;
+  font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.02em;display:flex;
+  align-items:center;justify-content:center;cursor:pointer;transition:.14s}
+.qchip:active{transform:scale(.97)}
+.qchip.on{background:var(--p);border-color:var(--p);color:#fff;box-shadow:0 8px 18px rgba(38,113,234,.22)}
+.qchip.warn.on{background:var(--crit);border-color:var(--crit);box-shadow:0 8px 18px rgba(239,68,68,.22)}
+.memo{width:100%;min-height:84px;border:1.4px solid #E1E7EF;border-radius:14px;padding:12px 14px;
+  font-family:inherit;font-size:13.5px;color:var(--ink);outline:none;resize:none;line-height:1.6}
+.memo:focus{border-color:var(--p)}
+.footer{position:absolute;bottom:58px;left:0;right:0;z-index:800;background:#fff;
+  border-top:1px solid var(--hls);padding:12px 16px 14px;display:flex;flex-direction:column;gap:8px}
+.footer.nobar{bottom:0;padding-bottom:34px}
+
+/* 사진 자리 (실제 환자 사진 대체) */
+.pho{position:relative;overflow:hidden;background:
+  radial-gradient(58% 52% at 44% 38%,#F6E2D8 0%,#EACAB9 54%,#D8AC9A 100%)}
+.pho .roi{position:absolute;left:32%;top:27%;width:40%;height:36%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(184,78,60,.62),rgba(184,78,60,0))}
+.pho .ring{position:absolute;left:32%;top:27%;width:40%;height:36%;border-radius:50%;
+  border:1.5px dashed rgba(255,255,255,.8)}
+.pho .tag{position:absolute;left:8px;bottom:8px;font-size:10px;font-weight:800;color:#fff;
+  background:rgba(15,23,42,.7);padding:3px 8px;border-radius:6px;letter-spacing:-.01em}
+.example-row{display:flex;gap:10px}
+.example-box{flex:1;aspect-ratio:1.6;border-radius:14px;position:relative;overflow:hidden}
+.example-box.good{border:1.5px solid var(--ok)}
+.example-box.bad{border:1.5px solid var(--crit)}
+.example-badge{position:absolute;bottom:6px;left:6px;font-size:10.5px;font-weight:800;color:#fff;
+  padding:3px 8px;border-radius:6px}
+.ex-good{background:var(--ok)}
+.ex-bad{background:var(--crit)}
+
+/* 회차 스트립 */
+.sess{display:flex;gap:7px}
+.sess>div{flex:1}
+.sess .pho{height:88px;border-radius:12px}
+.sess .bar{height:4px;border-radius:2px;margin-top:5px}
+.sess .lb{font-size:11px;font-weight:800;color:var(--st);margin-top:5px;letter-spacing:-.01em}
+.sess .now .pho{outline:2.5px solid var(--p);outline-offset:-2.5px}
+.sess .now .lb{color:var(--p)}
+
+/* 로딩 */
+.lstep{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--hls)}
+.lstep:last-child{border-bottom:none}
+.lstep-icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;flex-shrink:0;background:var(--sf);font-size:16px}
+.lstep-icon.done{background:rgba(16,185,129,.12)}
+.lstep-icon.act{background:var(--ps)}
+.lstep-info{flex:1}
+.lstep-name{font-size:14px;font-weight:700;color:var(--id)}
+.lstep-desc{font-size:12px;color:var(--sl);margin-top:2px}
+.lstep-st{font-size:12px;font-weight:800}
+.lstep-st.done{color:var(--ok)}
+.lstep-st.act{color:var(--p)}
+.lstep-st.wait{color:var(--st)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinner{width:36px;height:36px;border:3px solid var(--ps);border-top-color:var(--p);
+  border-radius:50%;animation:spin .7s linear infinite}
+.progress{height:5px;background:var(--hls);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:var(--p);border-radius:3px;width:0;transition:width .4s ease}
+.qres{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px;text-align:center;gap:16px}
+.qicon{width:80px;height:80px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:34px}
+.qicon-ok{background:rgba(16,185,129,.12)}
+.qicon-fail{background:rgba(239,68,68,.12)}
+.chk{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--sl);font-weight:600}
+.chk b{color:var(--ok);font-weight:800}
+.chk b.no{color:var(--crit)}
+
+/* 카메라 */
+#camera{background:#0A0A0A;z-index:950}
+.cam-safe{height:59px;background:#0A0A0A;flex-shrink:0}
+.cam-bar{height:48px;display:flex;align-items:center;padding:0 12px;background:#0A0A0A;flex-shrink:0}
+.cam-ibtn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;
+  border-radius:50%;border:none;cursor:pointer;background:rgba(255,255,255,.15);color:#fff}
+.cam-ibtn:active{background:rgba(255,255,255,.3)}
+.cam-ibtn svg{width:22px;height:22px}
+.cam-viewfinder{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;background:radial-gradient(60% 50% at 50% 45%,#4A3A34 0%,#241C18 70%,#0F0C0A 100%)}
+.cam-guide{width:290px;height:290px;position:relative}
+.cam-corner{position:absolute;width:28px;height:28px;border-color:#fff;border-style:solid;border-radius:4px}
+.cam-corner.tl{top:0;left:0;border-width:3px 0 0 3px}
+.cam-corner.tr{top:0;right:0;border-width:3px 3px 0 0}
+.cam-corner.bl{bottom:0;left:0;border-width:0 0 3px 3px}
+.cam-corner.br{bottom:0;right:0;border-width:0 3px 3px 0}
+.ghost{position:absolute;left:50%;top:50%;width:196px;height:172px;transform:translate(-50%,-50%);
+  border:2px solid var(--l1);border-radius:50%;box-shadow:0 0 0 9999px rgba(0,0,0,.10) inset;
+  transition:opacity .2s}
+.ghost::after{content:'이전 회차 윤곽';position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);
+  font-size:11px;font-weight:700;color:var(--l1);white-space:nowrap}
+@keyframes camScan{0%,100%{opacity:.25;transform:translateY(-138px)}50%{opacity:.8;transform:translateY(138px)}}
+.cam-scan{position:absolute;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,#2671EA,transparent);animation:camScan 2.6s ease-in-out infinite}
+.cam-pill{position:absolute;left:16px;display:inline-flex;align-items:center;gap:6px;
+  font-size:11.5px;font-weight:800;padding:6px 11px;border-radius:9999px;letter-spacing:-.01em}
+.cam-instruction{color:rgba(255,255,255,.85);font-size:13px;font-weight:600;text-align:center;margin-top:26px}
+.cam-bottom{height:150px;background:#0A0A0A;display:flex;align-items:center;
+  justify-content:space-between;padding:0 34px;flex-shrink:0}
+.shutter{width:72px;height:72px;border-radius:50%;background:#fff;border:4px solid rgba(255,255,255,.4);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .1s}
+.shutter:active{transform:scale(.92)}
+.shutter-inner{width:54px;height:54px;border-radius:50%;background:var(--p)}
+.cam-side{width:56px;text-align:center;color:rgba(255,255,255,.75);font-size:11px;font-weight:700}
+.cam-side button{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);
+  border:none;cursor:pointer;color:#fff;font-size:18px;margin:0 auto 6px;display:flex;
+  align-items:center;justify-content:center}
+.cam-side button.off{background:rgba(255,255,255,.08);color:rgba(255,255,255,.4)}
+.cam-safe-bot{height:34px;background:#0A0A0A;flex-shrink:0}
+
+/* 리스트 행 */
+.hi-item{display:flex;align-items:center;gap:13px;padding:14px 16px;background:#fff;border-radius:16px;
+  border:1px solid var(--hls);margin-bottom:9px;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,.035)}
+.hi-item:active{background:var(--sf)}
+.hi-thumb{width:44px;height:44px;border-radius:12px;flex-shrink:0;overflow:hidden}
+.hi-info{flex:1;min-width:0}
+.hi-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}
+.hi-name{font-size:14px;font-weight:800;color:var(--id);letter-spacing:-.02em}
+.hi-date{font-size:12px;color:var(--st);font-weight:600}
+.pr-row{display:flex;align-items:center;gap:13px;padding:15px 0;border-bottom:1px solid var(--hls);cursor:pointer}
+.pr-row:last-child{border-bottom:none}
+.pr-icon{width:36px;height:36px;border-radius:11px;background:var(--sf);display:flex;
+  align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.pr-label{flex:1;font-size:15px;color:var(--id);font-weight:600;letter-spacing:-.02em}
+.pr-meta{font-size:12px;color:var(--st);font-weight:600}
+.tgl-sw{position:relative;width:44px;height:26px;flex-shrink:0}
+.tgl-sw input{opacity:0;width:0;height:0}
+.tgl-track{position:absolute;inset:0;border-radius:13px;background:var(--hls);cursor:pointer;transition:.2s}
+.tgl-sw input:checked+.tgl-track{background:var(--p)}
+.tgl-track::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;
+  border-radius:50%;background:#fff;transition:.2s}
+.tgl-sw input:checked+.tgl-track::after{transform:translateX(18px)}
+
+/* 온보딩 */
+.ob-dots{display:flex;gap:6px;justify-content:center;margin-bottom:18px}
+.ob-dot{width:8px;height:8px;border-radius:50%;background:var(--hls);transition:.25s}
+.ob-dot.on{background:var(--p);width:24px;border-radius:4px}
+.ob-slide{flex:1;display:none;flex-direction:column;align-items:center;justify-content:center;
+  gap:22px;padding:24px;text-align:center}
+.ob-slide.on{display:flex}
+.ob-art{width:172px;height:172px;border-radius:44px;background:var(--sf);border:1px solid var(--hls);
+  display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+
+/* 토스트 */
+#toast{position:absolute;bottom:116px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--id);color:#fff;border-radius:9999px;padding:11px 20px;font-size:13.5px;
+  font-weight:700;white-space:nowrap;z-index:1000;opacity:0;transition:.25s;pointer-events:none;
+  box-shadow:0 4px 20px rgba(0,0,0,.25)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:440px){
+  #page{padding:14px}
+  #device{width:min(402px,calc(100vw - 28px));height:min(874px,calc(100dvh - 28px));border-radius:42px}
+  #di{top:10px;width:118px;height:34px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="page">
+<div id="device">
+<div id="di"></div>
+
+<!-- 로고 심볼 정의 + 아이콘 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <path id="dg" fill-rule="evenodd" d="M0 0H34A32 32 0 0 1 34 64H0ZM16 16H34A16 16 0 0 1 34 48H16Z"/>
+  <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19l-7-7 7-7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M6 6l12 12"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 00-4-5.7V5a2 2 0 10-4 0v.3A6 6 0 006 11v3.2c0 .5-.2 1-.6 1.4L4 17h11m0 0v1a3 3 0 11-6 0v-1"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-8 9 8"/><path d="M5 10.5V20h14v-9.5"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 012-2h.9a2 2 0 001.7-.9l.8-1.2A2 2 0 0110 4h4a2 2 0 011.7.9l.8 1.2A2 2 0 0018.1 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></symbol>
+  <symbol id="i-layer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9v14H4z"/><path d="M16 8h4v8h-4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0114 0"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5L9.5 17.5 19.5 6.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="14.5" rx="2"/><path d="M3.5 11h17M8 3.5v4M16 3.5v4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12c0 4-3.8 7.2-8.5 7.2-1 0-2-.15-2.9-.42L4.5 20.5l1.3-3.4A6.9 6.9 0 013.5 12c0-4 3.8-7.2 8.5-7.2s8.5 3.2 8.5 7.2z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h14"/><path d="M12.5 5.5L19.5 12l-7 6.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h4l1.5 4.5-2.5 2a12 12 0 005 5l2-2.5 4.5 1.5v4H18C11 18 6 13 6 6z"/></symbol>
+</defs></svg>
+
+<style>
+/* 온보딩·연동 */
+.logo{--gap:#fff}
+.logo-w{--gap:#0F172A}
+.codebox{display:flex;gap:7px}
+.codebox span{flex:1;height:54px;border:1.5px solid var(--hl);border-radius:12px;display:flex;
+  align-items:center;justify-content:center;font-size:20px;font-weight:800;color:var(--id);background:#fff}
+.codebox span.f{border-color:var(--p);background:var(--ps);color:var(--p)}
+.agree{display:flex;align-items:flex-start;gap:10px;padding:12px 0;cursor:pointer}
+.agree .bx{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--hl);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;background:#fff;transition:.15s}
+.agree .bx svg{width:14px;height:14px;opacity:0;color:#fff}
+.agree.on .bx{background:var(--p);border-color:var(--p)}
+.agree.on .bx svg{opacity:1}
+.agree p{font-size:13px;color:var(--ink);line-height:1.5;font-weight:600}
+.agree p b{color:var(--p);font-weight:700}
+.kv{display:flex;justify-content:space-between;gap:12px}
+.kv .k{font-size:13px;color:var(--sl);font-weight:600;flex-shrink:0}
+.kv .v{font-size:13px;font-weight:700;color:var(--ink);text-align:right}
+
+/* 경과 추이 */
+.trend-line{stroke-dasharray:1000;stroke-dashoffset:1000;transition:stroke-dashoffset 1.1s ease-out}
+.trend-line.on{stroke-dashoffset:0}
+.chg{display:flex;align-items:center;gap:9px;padding:13px 0;border-bottom:1px solid var(--hls)}
+.chg:last-child{border-bottom:none}
+.chg .nm{font-size:13.5px;font-weight:700;color:var(--id);width:78px;flex-shrink:0;letter-spacing:-.02em}
+.chg .fr{font-size:13px;color:var(--st);font-weight:600}
+.chg .ar{color:var(--st);font-size:12px}
+.chg .to{font-size:13px;font-weight:800;color:var(--id)}
+.chg .tg{margin-left:auto}
+
+/* ══════════ 상담 채팅 ══════════ */
+#chat{background:#F1F5F9}
+.chat-head{padding:12px 16px;background:#fff;border-bottom:1px solid var(--hls);flex-shrink:0;
+  display:flex;align-items:center;gap:12px}
+.chat-av{width:40px;height:40px;border-radius:13px;background:var(--ps);color:var(--p);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
+.chat-on{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--ok)}
+.chat-on::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.chat-scroll{flex:1;min-height:0;overflow-y:auto;padding:16px 16px 22px;scrollbar-width:none;
+  display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.chat-scroll::-webkit-scrollbar{display:none}
+.day{align-self:center;font-size:11px;font-weight:700;color:var(--st);background:rgba(148,163,184,.16);
+  padding:4px 12px;border-radius:9999px}
+.msg{max-width:78%;display:flex;flex-direction:column;gap:4px}
+.msg.me{align-self:flex-end;align-items:flex-end}
+.msg.you{align-self:flex-start}
+.bub{padding:11px 14px;font-size:14px;line-height:1.6;font-weight:500;letter-spacing:-.02em;
+  border-radius:18px;word-break:keep-all}
+.msg.me .bub{background:var(--p);color:#fff;border-bottom-right-radius:6px}
+.msg.you .bub{background:#fff;color:var(--ink);border:1px solid var(--hls);border-bottom-left-radius:6px;
+  box-shadow:0 4px 12px rgba(15,23,42,.04)}
+.msg .who{font-size:11px;font-weight:700;color:var(--sl);padding:0 4px;display:flex;align-items:center;gap:5px}
+.msg .who .rl{font-size:10px;font-weight:800;padding:2px 6px;border-radius:5px;
+  background:rgba(148,163,184,.18);color:var(--sl)}
+.msg .who .rl.doc{background:var(--ps);color:var(--p)}
+.msg .tm{font-size:10.5px;color:var(--st);font-weight:600;padding:0 4px}
+.sysmsg{align-self:stretch;display:flex;gap:9px;padding:12px 14px;border-radius:14px;
+  background:#fff;border:1px dashed var(--hl)}
+.sysmsg p{font-size:12px;color:var(--sl);font-weight:600;line-height:1.6}
+.sysmsg.warn{background:#FFF8F5;border-color:#F3C9BC}
+.sysmsg.warn p{color:#8A4A3E}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:13px 16px;background:#fff;
+  border:1px solid var(--hls);border-radius:18px;border-bottom-left-radius:6px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--st);animation:bl 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes bl{0%,60%,100%{opacity:.28;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.faq{display:flex;gap:7px;padding:10px 16px 0;overflow-x:auto;flex-shrink:0;scrollbar-width:none}
+.faq::-webkit-scrollbar{display:none}
+.faq button{flex-shrink:0;height:34px;padding:0 14px;border-radius:9999px;background:#fff;
+  border:1.4px solid var(--hl);font-family:inherit;font-size:12.5px;font-weight:700;color:#334155;cursor:pointer}
+.faq button:active{background:var(--sf)}
+.chat-input{flex-shrink:0;background:#fff;border-top:1px solid var(--hls);padding:10px 12px 12px;
+  display:flex;align-items:flex-end;gap:8px}
+.chat-input .att{width:40px;height:40px;border-radius:50%;background:var(--sf);border:none;flex-shrink:0;
+  cursor:pointer;font-size:17px;color:var(--sl)}
+.chat-input textarea{flex:1;min-height:40px;max-height:88px;border:1.4px solid var(--hl);
+  border-radius:20px;padding:10px 14px;font-family:inherit;font-size:14px;color:var(--ink);
+  outline:none;resize:none;line-height:1.5}
+.chat-input textarea:focus{border-color:var(--p)}
+.chat-input .send{width:40px;height:40px;border-radius:50%;background:var(--p);border:none;
+  color:#fff;flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.chat-input .send svg{width:19px;height:19px}
+.chat-input .send:disabled{background:var(--hls);color:var(--st)}
+</style>
+
+<!-- ══════════════ 스플래시 ══════════════ -->
+<div class="scr on" id="splash">
+  <div class="s-top"></div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px">
+    <span class="logo" style="font-size:38px"><svg viewBox="-5 -5 106 74"><use href="#dg" fill="var(--l1)"/><use href="#dg" x="15" fill="var(--gap)" stroke="var(--gap)" stroke-width="6"/><use href="#dg" x="15" fill="var(--l2)"/><use href="#dg" x="30" fill="var(--gap)" stroke="var(--gap)" stroke-width="6"/><use href="#dg" x="30" fill="var(--l3)"/></svg><span class="wm">SKIN <i>DOC</i></span></span>
+    <p style="font-size:14.5px;color:var(--sl);font-weight:600;text-align:center;line-height:1.6;letter-spacing:-.02em">초진과 재진 사이,<br>피부의 경과를 이어서 봅니다</p>
+    <div class="spinner" style="margin-top:8px"></div>
+  </div>
+  <div style="padding:0 24px 30px;text-align:center">
+    <p style="font-size:11.5px;color:var(--st);font-weight:600;line-height:1.6">이 앱은 진단하지 않습니다<br>기록을 정리해 병원에 전달합니다</p>
+  </div>
+  <div class="s-bot"></div>
+</div>
+
+<!-- ══════════════ 온보딩 ══════════════ -->
+<div class="scr" id="onboard">
+  <div class="s-top"></div>
+  <div style="height:50px;display:flex;align-items:center;justify-content:flex-end;padding:0 16px;flex-shrink:0">
+    <button onclick="go('link')" style="background:none;border:none;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--st);cursor:pointer">건너뛰기</button>
+  </div>
+
+  <div class="ob-slide on">
+    <div class="ob-art">
+      <div style="width:104px;height:64px;background:#fff;border:1px solid var(--hls);border-radius:12px;box-shadow:0 8px 20px rgba(15,23,42,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px">
+        <div style="display:flex;gap:4px">
+          <span style="width:13px;height:18px;background:var(--ps);border-radius:3px"></span>
+          <span style="width:13px;height:18px;background:var(--ps);border-radius:3px"></span>
+          <span style="width:13px;height:18px;background:var(--p);border-radius:3px"></span>
+          <span style="width:13px;height:18px;background:var(--ps);border-radius:3px"></span>
+        </div>
+        <span style="font-size:9px;font-weight:800;color:var(--st)">CLINIC CODE</span>
+      </div>
+    </div>
+    <div>
+      <h2 style="font-size:23px;font-weight:800;color:var(--id);letter-spacing:-.03em;line-height:1.4">병원에서 받은 코드로<br>바로 시작합니다</h2>
+      <p style="font-size:14px;color:var(--sl);font-weight:600;line-height:1.65;margin-top:12px">회원가입 없이 코드 하나면 됩니다.<br>진단명과 관찰 일정은 병원이 미리 넣어 둡니다.</p>
+    </div>
+  </div>
+
+  <div class="ob-slide">
+    <div class="ob-art" style="background:#241C18;border-color:#241C18">
+      <div style="width:112px;height:112px;border:2.5px solid rgba(255,255,255,.9);border-radius:10px;position:relative">
+        <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:66px;border:2px solid var(--l1);border-radius:50%"></div>
+      </div>
+    </div>
+    <div>
+      <h2 style="font-size:23px;font-weight:800;color:var(--id);letter-spacing:-.03em;line-height:1.4">같은 자리를<br>같은 각도로 찍습니다</h2>
+      <p style="font-size:14px;color:var(--sl);font-weight:600;line-height:1.65;margin-top:12px">지난 회차 윤곽이 화면에 겹쳐 보입니다.<br>맞춰서 찍으면 번짐과 붉기 변화가 그대로 드러납니다.</p>
+    </div>
+  </div>
+
+  <div class="ob-slide">
+    <div class="ob-art">
+      <div style="width:120px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;gap:5px">
+          <span style="flex:1;height:8px;border-radius:4px;background:var(--l1)"></span>
+          <span style="flex:1;height:8px;border-radius:4px;background:var(--l1)"></span>
+          <span style="flex:1;height:8px;border-radius:4px;background:var(--l2)"></span>
+          <span style="flex:1;height:8px;border-radius:4px;background:var(--l3)"></span>
+        </div>
+        <div style="background:#fff;border:1px solid var(--hls);border-radius:10px;padding:9px 10px;box-shadow:0 6px 16px rgba(15,23,42,.06)">
+          <span style="font-size:9.5px;font-weight:800;color:var(--p)">원장 회신</span>
+          <p style="font-size:10.5px;font-weight:700;color:var(--id);margin-top:3px;line-height:1.4">지금 약을<br>그대로 유지</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h2 style="font-size:23px;font-weight:800;color:var(--id);letter-spacing:-.03em;line-height:1.4">약이 듣고 있는지<br>먼저 확인합니다</h2>
+      <p style="font-size:14px;color:var(--sl);font-weight:600;line-height:1.65;margin-top:12px">회차가 쌓이면 원장님이 사진과 체크로 확인하고,<br>약을 바꿔야 할 때만 오라고 알려줍니다.</p>
+    </div>
+  </div>
+
+  <div class="ob-slide">
+    <div class="ob-art">
+      <div style="width:130px;display:flex;flex-direction:column;gap:7px">
+        <div style="align-self:flex-end;background:var(--p);color:#fff;font-size:10px;font-weight:700;padding:7px 10px;border-radius:12px;border-bottom-right-radius:4px">목욕은 매일 해도 돼요?</div>
+        <div style="align-self:flex-start;background:#fff;border:1px solid var(--hls);color:var(--ink);font-size:10px;font-weight:700;padding:7px 10px;border-radius:12px;border-bottom-left-radius:4px">네, 미지근한 물로<br>10분 안에요</div>
+        <span style="align-self:flex-start;font-size:9px;font-weight:800;color:var(--sl)">김O영 간호사</span>
+      </div>
+    </div>
+    <div>
+      <h2 style="font-size:23px;font-weight:800;color:var(--id);letter-spacing:-.03em;line-height:1.4">물어볼 게 생기면<br>바로 상담하세요</h2>
+      <p style="font-size:14px;color:var(--sl);font-weight:600;line-height:1.65;margin-top:12px">약 바르는 법, 목욕, 보습처럼 진료가 아닌 질문은<br>병원 간호사와 상담 탭에서 해결됩니다.</p>
+    </div>
+  </div>
+
+  <div style="padding:0 16px 22px;flex-shrink:0">
+    <div class="ob-dots" id="ob-dots"><div class="ob-dot on"></div><div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot"></div></div>
+    <button class="btn btn-p" id="ob-btn" onclick="obNext()">다음</button>
+  </div>
+  <div class="s-bot"></div>
+</div>
+
+<!-- ══════════════ 병원 연동 ══════════════ -->
+<div class="scr" id="link">
+  <div class="s-top"></div>
+  <div class="abar">
+    <button class="ibtn" onclick="back()"><svg><use href="#i-back"/></svg></button>
+    <span class="abar-title">병원 연동</span>
+    <div style="width:44px"></div>
+  </div>
+  <div class="scroll px16" style="padding-top:18px;padding-bottom:150px">
+    <h2 style="font-size:20px;font-weight:800;color:var(--id);letter-spacing:-.03em;line-height:1.4">병원에서 받은<br>6자리 코드를 입력해 주세요</h2>
+    <p style="font-size:13px;color:var(--sl);font-weight:600;line-height:1.6;margin:8px 0 18px">진료 후 안내문이나 문자에 적혀 있습니다.</p>
+
+    <div class="codebox" style="margin-bottom:20px">
+      <span>7</span><span>K</span><span>2</span><span>9</span><span class="f">4</span><span></span>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <span class="badge bdg-ok" style="margin-bottom:14px"><svg style="width:11px;height:11px"><use href="#i-check"/></svg>코드 확인됨</span>
+      <p style="font-size:12px;font-weight:800;color:var(--st);margin-bottom:8px">연동될 진료 정보</p>
+      <p style="font-size:17px;font-weight:800;color:var(--id);letter-spacing:-.02em">아토피 피부염</p>
+      <p style="font-size:13.5px;font-weight:700;color:var(--p);margin-top:3px">오른쪽 팔 접힘부</p>
+      <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--hls);display:flex;flex-direction:column;gap:8px">
+        <div class="kv"><span class="k">진단일</span><span class="v">2026.07.20</span></div>
+        <div class="kv"><span class="k">병원</span><span class="v">울산 O 피부과</span></div>
+        <div class="kv"><span class="k">담당</span><span class="v">김O진 원장</span></div>
+        <div class="kv"><span class="k">처방</span><span class="v">국소 스테로이드 · 보습제</span></div>
+        <div class="kv"><span class="k">경과 관찰</span><span class="v" style="color:var(--p)">6회 · 4주간</span></div>
+      </div>
+    </div>
+
+    <div class="card-soft" style="padding:6px 16px 8px;margin-bottom:14px">
+      <div class="agree on" onclick="this.classList.toggle('on')">
+        <span class="bx"><svg><use href="#i-check"/></svg></span>
+        <p><b>(필수)</b> 사진과 문진 내용을 담당 병원에 전달하는 데 동의합니다</p>
+      </div>
+      <div style="height:1px;background:var(--hls)"></div>
+      <div class="agree on" onclick="this.classList.toggle('on')">
+        <span class="bx"><svg><use href="#i-check"/></svg></span>
+        <p><b>(필수)</b> 이 앱이 진단하지 않으며, 판단은 담당 의사가 한다는 점을 확인했습니다</p>
+      </div>
+    </div>
+
+    <div class="secure-chip">
+      <span>🔒</span>
+      <p class="secure-txt">사진은 담당 병원만 열람합니다. 언제든 내 정보에서 전체 삭제할 수 있습니다.</p>
+    </div>
+  </div>
+  <div class="footer nobar">
+    <button class="btn btn-p" onclick="go('home')">연동하고 시작하기</button>
+  </div>
+</div>
+
+<!-- ══════════════ 홈 ══════════════ -->
+<div class="scr" id="home">
+  <div class="s-top"></div>
+  <div class="abar" style="border-bottom:none;padding:0 16px">
+    <span class="logo" style="font-size:19px"><svg viewBox="-5 -5 106 74"><use href="#dg" fill="var(--l1)"/><use href="#dg" x="15" fill="var(--gap)" stroke="var(--gap)" stroke-width="6"/><use href="#dg" x="15" fill="var(--l2)"/><use href="#dg" x="30" fill="var(--gap)" stroke="var(--gap)" stroke-width="6"/><use href="#dg" x="30" fill="var(--l3)"/></svg><span class="wm">SKIN <i>DOC</i></span></span>
+    <div style="flex:1"></div>
+    <button class="ibtn" onclick="go('reply-visit')" style="position:relative"><svg><use href="#i-bell"/></svg><span style="position:absolute;top:9px;right:10px;width:7px;height:7px;border-radius:50%;background:var(--crit)"></span></button>
+  </div>
+
+  <div class="scroll px16">
+    <div style="padding:14px 4px 16px">
+      <p style="font-size:13px;color:var(--p);font-weight:800;letter-spacing:-.01em;margin-bottom:5px">치료 시작 2주째예요 👋</p>
+      <h2 style="font-size:23px;font-weight:800;color:var(--id);line-height:1.4;letter-spacing:-.03em">김O우님,<br><span style="color:var(--p)">오늘 경과를 기록할 차례입니다</span></h2>
+      <div class="info-banner" style="margin-top:14px">
+        <span style="font-size:13px;line-height:1.2">ℹ️</span>
+        <p class="info-banner-text">SKIN DOC은 진단하지 않습니다. 기록을 정리해 병원에 전달하고, 약을 바꿀지·다시 올지는 담당 의사가 판단합니다.</p>
+      </div>
+    </div>
+
+    <div class="hero" onclick="go('guide')">
+      <div class="hero-inner">
+        <span class="badge" style="background:rgba(255,255,255,.16);color:#fff;margin-bottom:12px">D+14 · 4회차</span>
+        <h3 style="font-size:21px;font-weight:800;color:#fff;line-height:1.35;margin-bottom:7px;letter-spacing:-.03em">사진 2장과<br>5가지 체크로 끝납니다</h3>
+        <p style="font-size:13px;color:rgba(255,255,255,.72);font-weight:600;margin-bottom:18px">평균 1분 30초</p>
+        <div style="display:inline-flex;align-items:center;gap:8px;background:#2671EA;border-radius:9999px;padding:11px 20px">
+          <span style="font-size:14px;font-weight:800;color:#fff">경과 기록 시작</span><span style="color:#fff">→</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:11px">
+        <span style="font-size:13.5px;font-weight:800;color:var(--id);letter-spacing:-.02em">경과 기록 4 / 6회</span>
+        <span style="font-size:12px;font-weight:700;color:var(--st)">다음 8월 7일</span>
+      </div>
+      <div class="session-bar">
+        <i style="background:var(--l1)"></i><i style="background:var(--l1)"></i>
+        <i style="background:var(--l2)"></i><i style="background:var(--l3)"></i>
+        <i></i><i></i>
+      </div>
+      <p style="font-size:12.5px;color:var(--sl);font-weight:600;line-height:1.55;margin-top:11px">아토피는 좋아졌다 나빠졌다를 반복합니다. 회차가 쌓여야 흐름이 보입니다.</p>
+    </div>
+
+    <div class="stat-row" style="margin-top:10px">
+      <div class="stat-card"><div class="stat-val">4</div><div class="stat-lbl">보낸 기록</div></div>
+      <div class="stat-card"><div class="stat-val">2</div><div class="stat-lbl">줄인 내원</div></div>
+      <div class="stat-card"><div class="stat-val">6</div><div class="stat-lbl">상담 답변</div></div>
+    </div>
+
+    <p class="sh">원장님 회신</p>
+    <div class="hi-item" onclick="go('reply-visit')">
+      <div class="hi-thumb" style="background:rgba(239,68,68,.1);display:flex;align-items:center;justify-content:center;font-size:19px">🔔</div>
+      <div class="hi-info">
+        <div class="hi-top"><span class="hi-name">재내원 권고</span><span class="badge bdg-crit">확인 필요</span></div>
+        <div class="hi-date">오늘 18:09 · 김O진 원장</div>
+      </div>
+      <svg style="width:18px;height:18px;color:var(--st)"><use href="#i-chev"/></svg>
+    </div>
+    <div class="hi-item" onclick="go('reply-ok')">
+      <div class="hi-thumb" style="background:rgba(16,185,129,.1);display:flex;align-items:center;justify-content:center;font-size:19px">✅</div>
+      <div class="hi-info">
+        <div class="hi-top"><span class="hi-name">지금 약을 그대로 유지</span><span class="badge bdg-n">확인함</span></div>
+        <div class="hi-date">7월 30일 (D+10) · 김O진 원장</div>
+      </div>
+      <svg style="width:18px;height:18px;color:var(--st)"><use href="#i-chev"/></svg>
+    </div>
+
+    <p class="sh">병원 상담</p>
+    <div class="card" onclick="goTab('chat')" style="cursor:pointer;display:flex;align-items:center;gap:13px">
+      <div class="chat-av">김영</div>
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;align-items:center;gap:7px;margin-bottom:3px">
+          <span style="font-size:13.5px;font-weight:800;color:var(--id);letter-spacing:-.02em">김O영 간호사</span>
+          <span class="badge bdg-n" style="font-size:10px;padding:2px 7px">상담</span>
+        </div>
+        <p style="font-size:12.5px;color:var(--sl);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">보습제는 씻고 3분 안에 바르는 게 가장 중요해요</p>
+      </div>
+      <span style="font-size:11px;color:var(--st);font-weight:700;flex-shrink:0">10분 전</span>
+    </div>
+
+    <p class="sh">지금 지킬 것</p>
+    <div class="card-soft" style="margin-bottom:16px">
+      <p style="font-size:14px;font-weight:800;color:var(--id);margin-bottom:6px;letter-spacing:-.02em">🛁 씻고 3분 안에 보습제</p>
+      <p style="font-size:13px;color:var(--sl);font-weight:600;line-height:1.65">미지근한 물로 10분 안에 씻고, 물기를 살짝 남긴 채 보습제를 바르세요. 긁는 대신 차가운 수건을 잠깐 올리는 편이 낫습니다. 처방받은 연고는 정해진 기간까지 임의로 끊지 마세요.</p>
+    </div>
+
+    <div class="card-soft" style="background:#FFF8F5;border-color:#FBE0D6;margin-bottom:20px">
+      <p style="font-size:13.5px;font-weight:800;color:#B4402C;margin-bottom:6px;letter-spacing:-.02em">🚨 이럴 땐 앱을 기다리지 마세요</p>
+      <p style="font-size:12.5px;color:#8A4A3E;font-weight:600;line-height:1.65">열이 나거나, 노란 딱지·고름이 잡히거나, 하루 만에 넓게 번지면 2차 감염일 수 있습니다. 바로 병원에 전화하세요.</p>
+      <button class="btn btn-g" style="margin-top:12px;padding:11px;font-size:13.5px;background:#fff;border-color:#F3C9BC;color:#B4402C" onclick="toast('052-000-0000 · 울산 O 피부과')"><svg><use href="#i-phone"/></svg>병원에 전화하기</button>
+    </div>
+  </div>
+  <div class="s-bot"></div>
+</div>
+
+<!-- ══════════════ 1/3 촬영 가이드 ══════════════ -->
+<div class="scr" id="guide">
+  <div class="s-top"></div>
+  <div class="abar">
+    <button class="ibtn" onclick="goTab('home')"><svg><use href="#i-back"/></svg></button>
+    <span class="abar-title">경과 기록</span>
+    <div style="width:44px"></div>
+  </div>
+  <div class="stepbar"><div class="sdot on"></div><div class="sdot"></div><div class="sdot"></div><span class="step-lbl">1 / 3 · 사진</span></div>
+  <div class="scroll px16" style="padding-top:10px;padding-bottom:210px">
+    <h2 style="font-size:19px;font-weight:800;color:var(--id);letter-spacing:-.03em;line-height:1.4">오른쪽 팔 접힘부를<br>2장 찍어 주세요</h2>
+    <p style="font-size:13px;color:var(--sl);font-weight:600;line-height:1.6;margin:7px 0 16px">번진 범위가 보이는 사진 1장, 가장 심한 곳을 가까이 찍은 사진 1장입니다.</p>
+
+    <div class="card" style="margin-bottom:14px;display:flex;align-items:center;gap:13px">
+      <div class="pho" style="width:56px;height:56px;border-radius:12px;flex-shrink:0"><div class="roi" style="opacity:.6"></div><span class="tag" style="left:4px;bottom:4px;padding:2px 5px;font-size:9px">D+10</span></div>
+      <div style="flex:1">
+        <p style="font-size:12px;font-weight:800;color:var(--st);margin-bottom:3px">지난 회차 사진</p>
+        <p style="font-size:13.5px;font-weight:700;color:var(--id);letter-spacing:-.02em">7월 30일에 찍은 각도</p>
+        <p style="font-size:12px;color:var(--sl);font-weight:600;margin-top:2px">촬영 화면에 윤곽으로 겹쳐 보여드립니다</p>
+      </div>
+    </div>
+
+    <p class="sh" style="padding-top:4px">이렇게 찍어 주세요</p>
+    <div class="example-row">
+      <div class="example-box good">
+        <div class="pho" style="position:absolute;inset:0"><div class="roi" style="opacity:.55"></div></div>
+        <span class="example-badge ex-good">좋음 · 밝고 선명</span>
+      </div>
+      <div class="example-box bad">
+        <div class="pho" style="position:absolute;inset:0;filter:brightness(.55) blur(1.6px)"><div class="roi" style="opacity:.55"></div></div>
+        <span class="example-badge ex-bad">다시 · 어둡고 흔들림</span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div style="display:flex;flex-direction:column;gap:11px">
+        <div class="chk"><b>✓</b><span>연고나 보습제를 바르기 <b style="color:var(--id);font-weight:800">전에</b> 찍어 주세요</span></div>
+        <div class="chk"><b>✓</b><span>팔을 편 상태로, 접힘부가 다 보이게 펴 주세요</span></div>
+        <div class="chk"><b>✓</b><span>창가나 밝은 조명 아래에서, 파란 윤곽에 맞춰 주세요</span></div>
+      </div>
+    </div>
+
+    <div class="secure-chip" style="margin-top:14px">
+      <span>🔒</span>
+      <p class="secure-txt">사진은 담당 병원만 봅니다. 다른 목적으로 쓰이지 않습니다.</p>
+    </div>
+  </div>
+  <div class="footer">
+    <button class="btn btn-p" onclick="go('camera')"><svg><use href="#i-cam"/></svg>카메라 켜기</button>
+    <button class="btn btn-g" onclick="toast('갤러리에서 사진을 고를 수 있습니다')">갤러리에서 고르기</button>
+  </div>
+</div>
+
+<!-- ══════════════ 카메라 ══════════════ -->
+<div class="scr" id="camera">
+  <div class="cam-safe"></div>
+  <div class="cam-bar">
+    <button class="cam-ibtn" onclick="back()"><svg><use href="#i-x"/></svg></button>
+    <div style="flex:1;text-align:center;font-size:13px;color:rgba(255,255,255,.72);font-weight:700">D+14 · 팔 접힘부 · <span id="cam-count">1</span>/2컷</div>
+    <button class="cam-ibtn" style="font-size:17px" onclick="toast('플래시는 붉기가 달라 보여 꺼두는 편이 좋습니다')">⚡</button>
+  </div>
+  <div class="cam-viewfinder">
+    <div class="cam-guide">
+      <div class="cam-corner tl"></div><div class="cam-corner tr"></div>
+      <div class="cam-corner bl"></div><div class="cam-corner br"></div>
+      <div class="cam-scan"></div>
+      <div class="ghost" id="ghost"></div>
+    </div>
+    <p class="cam-instruction">파란 윤곽에 팔 접힘부를 맞춰 주세요</p>
+    <span class="cam-pill" id="pill-align" style="top:18px;background:var(--p);color:#fff">✓ 이전 사진과 정렬됨</span>
+    <span class="cam-pill" style="top:52px;background:rgba(245,158,11,.92);color:#fff">! 조명이 조금 어둡습니다</span>
+  </div>
+  <div class="cam-bottom">
+    <div class="cam-side">
+      <button id="ghost-btn" onclick="toggleGhost()">👁</button>
+      겹쳐 보기
+    </div>
+    <div class="shutter" onclick="shoot()"><div class="shutter-inner"></div></div>
+    <div class="cam-side" style="font-size:11px;line-height:1.4"><span id="cam-left">2컷</span><br>남음</div>
+  </div>
+  <div class="cam-safe-bot"></div>
+</div>
+
+<!-- ══════════════ 품질 검사 중 ══════════════ -->
+<div class="scr" id="q-loading">
+  <div class="s-top"></div>
+  <div style="height:50px;flex-shrink:0;border-bottom:1px solid var(--hls);display:flex;align-items:center;padding:0 16px">
+    <span style="font-size:16px;font-weight:700;color:var(--id)">사진 확인 중</span>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px">
+    <div style="display:flex;justify-content:center;margin-bottom:26px"><div class="spinner"></div></div>
+    <p style="text-align:center;font-size:14.5px;font-weight:700;color:var(--id);margin-bottom:6px;letter-spacing:-.02em">병원에 보내기 전에 확인합니다</p>
+    <p style="text-align:center;font-size:12.5px;color:var(--sl);font-weight:600;line-height:1.6;margin-bottom:24px">흐리거나 부위가 다르면 다시 찍어야 합니다</p>
+    <div class="card">
+      <div class="lstep">
+        <div class="lstep-icon act" id="ls1">📷</div>
+        <div class="lstep-info"><div class="lstep-name">선명도 확인</div><div class="lstep-desc">흔들림이 없는지 봅니다</div></div>
+        <div class="lstep-st act" id="ls1s">확인 중</div>
+      </div>
+      <div class="lstep">
+        <div class="lstep-icon" id="ls2">💡</div>
+        <div class="lstep-info"><div class="lstep-name">밝기 확인</div><div class="lstep-desc">붉기가 제대로 보이는지 봅니다</div></div>
+        <div class="lstep-st wait" id="ls2s">대기</div>
+      </div>
+      <div class="lstep">
+        <div class="lstep-icon" id="ls3">🎯</div>
+        <div class="lstep-info"><div class="lstep-name">지난 회차와 같은 부위인지</div><div class="lstep-desc">윤곽을 맞춰 비교합니다</div></div>
+        <div class="lstep-st wait" id="ls3s">대기</div>
+      </div>
+    </div>
+  </div>
+  <div class="s-bot"></div>
+</div>
+
+<!-- ══════════════ 품질 통과 ══════════════ -->
+<div class="scr" id="q-pass">
+  <div class="s-top"></div>
+  <div class="abar"><div style="width:44px"></div><span class="abar-title">사진 확인 결과</span><div style="width:44px"></div></div>
+  <div class="stepbar"><div class="sdot on"></div><div class="sdot"></div><div class="sdot"></div><span class="step-lbl">1 / 3 · 사진</span></div>
+  <div class="qres">
+    <div class="qicon qicon-ok">✅</div>
+    <h2 style="font-size:20px;font-weight:800;color:var(--id);letter-spacing:-.03em">보내도 되는 사진입니다</h2>
+    <p style="font-size:13.5px;color:var(--sl);font-weight:600;line-height:1.6">체크 항목으로 넘어갑니다…</p>
+    <div class="progress" style="width:200px"><div class="progress-fill" id="qpass-prog"></div></div>
+    <div style="display:flex;flex-direction:column;gap:9px;text-align:left;margin-top:4px">
+      <div class="chk"><b>✓</b><span>선명도 : 좋음</span></div>
+      <div class="chk"><b>✓</b><span>밝기 : 충분함</span></div>
+      <div class="chk"><b>✓</b><span>지난 회차와 같은 부위 : 맞음</span></div>
+    </div>
+  </div>
+  <div class="s-bot"></div>
+</div>
+
+<!-- ══════════════ 품질 미달 ══════════════ -->
+<div class="scr" id="q-fail">
+  <div class="s-top"></div>
+  <div class="abar"><div style="width:44px"></div><span class="abar-title">사진 확인 결과</span><div style="width:44px"></div></div>
+  <div class="stepbar"><div class="sdot on"></div><div class="sdot"></div><div class="sdot"></div><span class="step-lbl">1 / 3 · 사진</span></div>
+  <div class="qres">
+    <div class="qicon qicon-fail">⚠️</div>
+    <h2 style="font-size:20px;font-weight:800;color:var(--id);letter-spacing:-.03em">같은 자리인지 확인이 안 됩니다</h2>
+    <p style="font-size:13.5px;color:var(--sl);font-weight:600;line-height:1.6">겹쳐 보기를 끈 상태로 찍으셨습니다.<br>윤곽을 켜고 다시 찍으면 번진 범위를 비교할 수 있습니다.</p>
+    <div style="display:flex;flex-direction:column;gap:9px;text-align:left;margin-top:4px">
+      <div class="chk"><b>✓</b><span>선명도 : 좋음</span></div>
+      <div class="chk"><b>✓</b><span>밝기 : 충분함</span></div>
+      <div class="chk"><b class="no">✗</b><span>지난 회차와 같은 부위 : 확인 못 함</span></div>
+    </div>
+    <div style="width:100%;display:flex;flex-direction:column;gap:9px;margin-top:12px">
+      <button class="btn btn-p" onclick="reshoot()">윤곽 켜고 다시 찍기</button>
+      <button class="btn btn-g" onclick="go('check')">이 사진으로 보내기</button>
+    </div>
+  </div>
+  <div class="s-bot"></div>
+</div>
+
+<!-- ══════════════ 2/3 문진 체크 ══════════════ -->
+<div class="scr" id="check" style="background:var(--sf)">
+  <div class="s-top" style="background:#fff"></div>
+  <div class="abar">
+    <button class="ibtn" onclick="go('guide')"><svg><use href="#i-back"/></svg></button>
+    <span class="abar-title">지난 한 주 상태</span>
+    <div style="width:44px"></div>
+  </div>
+  <div class="stepbar" style="background:var(--sf)"><div class="sdot done"></div><div class="sdot on"></div><div class="sdot"></div><span class="step-lbl">2 / 3 · 체크</span></div>
+  <div class="scroll" style="padding-bottom:150px">
+    <div class="qsection" data-q="가려움">
+      <div class="qsection-title">가려움이 어땠나요?<span class="ans">선택 전</span></div>
+      <div class="qchip-grid cols-4">
+        <button class="qchip" onclick="selQ(this)">없음</button>
+        <button class="qchip" onclick="selQ(this)">조금</button>
+        <button class="qchip" onclick="selQ(this)">자주</button>
+        <button class="qchip" onclick="selQ(this)">계속</button>
+      </div>
+    </div>
+    <div class="qsection" data-q="수면 방해">
+      <div class="qsection-title">가려워서 잠을 설친 날<span class="ans">선택 전</span></div>
+      <div class="qchip-grid cols-4">
+        <button class="qchip" onclick="selQ(this)">없음</button>
+        <button class="qchip" onclick="selQ(this)">1~2일</button>
+        <button class="qchip" onclick="selQ(this)">3~4일</button>
+        <button class="qchip" onclick="selQ(this)">거의 매일</button>
+      </div>
+      <p style="font-size:11.5px;color:var(--st);font-weight:600;margin-top:10px">지난 7일 기준으로 세어 주세요.</p>
+    </div>
+    <div class="qsection" data-q="붉기">
+      <div class="qsection-title">붉은 정도는 어떤가요?<span class="ans">선택 전</span></div>
+      <div class="qchip-grid cols-4">
+        <button class="qchip" onclick="selQ(this)">없음</button>
+        <button class="qchip" onclick="selQ(this)">약함</button>
+        <button class="qchip" onclick="selQ(this)">보통</button>
+        <button class="qchip" onclick="selQ(this)">심함</button>
+      </div>
+    </div>
+    <div class="qsection" data-q="진물·피">
+      <div class="qsection-title">진물이나 피가 났나요?<span class="ans">선택 전</span></div>
+      <div class="qchip-grid cols-3">
+        <button class="qchip" onclick="selQ(this)">없음</button>
+        <button class="qchip" onclick="selQ(this)">조금</button>
+        <button class="qchip warn" onclick="selQ(this)">많음</button>
+      </div>
+      <p style="font-size:11.5px;color:var(--st);font-weight:600;line-height:1.55;margin-top:10px">노란 딱지나 고름이 잡히면 기록보다 전화가 빠릅니다.</p>
+    </div>
+    <div class="qsection" data-q="약 사용">
+      <div class="qsection-title">처방받은 연고를 바른 정도<span class="ans">선택 전</span></div>
+      <div class="qchip-grid cols-4">
+        <button class="qchip" onclick="selQ(this)">매일</button>
+        <button class="qchip" onclick="selQ(this)">거의 매일</button>
+        <button class="qchip" onclick="selQ(this)">가끔</button>
+        <button class="qchip" onclick="selQ(this)">거의 못 씀</button>
+      </div>
+      <p style="font-size:11.5px;color:var(--st);font-weight:600;line-height:1.55;margin-top:10px">덜 바른 것도 그대로 알려주세요. 약이 안 듣는 것과 덜 바른 것은 원장님이 다르게 판단합니다.</p>
+    </div>
+    <div class="qsection" data-q="추가 증상" data-multi="1">
+      <div class="qsection-title">더 있는 증상<span class="ans">여러 개 가능</span></div>
+      <div class="qchip-grid cols-3">
+        <button class="qchip" onclick="selQ(this)">각질</button>
+        <button class="qchip" onclick="selQ(this)">갈라짐</button>
+        <button class="qchip" onclick="selQ(this)">건조·거칠음</button>
+        <button class="qchip" onclick="selQ(this)">긁은 자리</button>
+        <button class="qchip" onclick="selQ(this)">두꺼워짐</button>
+        <button class="qchip" onclick="selQ(this)">없음</button>
+      </div>
+    </div>
+    <div class="qsection">
+      <div class="qsection-title">원장님께 전할 말</div>
+      <textarea class="memo" id="memo" placeholder="예) 새 세제로 바꾼 뒤부터 더 가려운 것 같습니다" oninput="QA.memo=this.value"></textarea>
+      <p style="font-size:11.5px;color:var(--st);font-weight:600;margin-top:9px">안 써도 됩니다. 생활에서 바뀐 게 있으면 적어주시면 도움이 됩니다.</p>
+    </div>
+  </div>
+  <div class="footer nobar" style="background:var(--sf)">
+    <button class="btn btn-p" onclick="toReview()">보낼 내용 확인하기 <span id="check-cnt" style="font-weight:700;opacity:.75">0/5</span></button>
+  </div>
+</div>
+
+<!-- ══════════════ 3/3 확인 ══════════════ -->
+<div class="scr" id="review" style="background:var(--sf)">
+  <div class="s-top" style="background:#fff"></div>
+  <div class="abar">
+    <button class="ibtn" onclick="go('check')"><svg><use href="#i-back"/></svg></button>
+    <span class="abar-title">보낼 내용 확인</span>
+    <div style="width:44px"></div>
+  </div>
+  <div class="stepbar" style="background:var(--sf)"><div class="sdot done"></div><div class="sdot done"></div><div class="sdot on"></div><span class="step-lbl">3 / 3 · 확인</span></div>
+  <div class="scroll px16" style="padding-top:12px;padding-bottom:130px">
+    <div class="card" style="margin-bottom:12px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:13px">
+        <span style="font-size:13px;font-weight:800;color:var(--id)">사진 2장 · 오른쪽 팔 접힘부</span>
+        <button onclick="go('guide')" style="background:none;border:none;font-family:inherit;font-size:12.5px;font-weight:800;color:var(--p);cursor:pointer">다시 찍기</button>
+      </div>
+      <div style="display:flex;gap:9px">
+        <div class="pho" style="flex:1;height:104px;border-radius:14px"><div class="roi" style="opacity:.4"></div><span class="tag">전체 범위</span></div>
+        <div class="pho" style="flex:1;height:104px;border-radius:14px"><div class="roi" style="opacity:.42;left:24%;width:52%;top:22%;height:48%"></div><span class="tag">가까이</span></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px">
+      <span style="font-size:13px;font-weight:800;color:var(--id)">체크한 상태</span>
+      <div id="rv-list" style="margin-top:13px"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px">
+      <span style="font-size:13px;font-weight:800;color:var(--id)">원장님께 전할 말</span>
+      <p id="rv-memo" style="font-size:13.5px;color:var(--ink);font-weight:600;line-height:1.6;margin-top:10px">쓰지 않았습니다</p>
+    </div>
+
+    <div class="info-banner">
+      <span style="font-size:13px;line-height:1.2">🕒</span>
+      <p class="info-banner-text">보내면 병원 검토 목록에 올라갑니다. 보통 그날 진료가 끝나기 전에 원장님 회신이 도착합니다.</p>
+    </div>
+  </div>
+  <div class="footer nobar" style="background:var(--sf)">
+    <button class="btn btn-p" onclick="go('sending')">병원에 보내기</button>
+  </div>
+</div>
+
+<!-- ══════════════ 전송 중 ══════════════ -->
+<div class="scr" id="sending">
+  <div class="s-top"></div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:22px">
+    <div class="spinner"></div>
+    <div style="text-align:center">
+      <p style="font-size:16px;font-weight:800;color:var(--id);letter-spacing:-.02em">병원으로 보내는 중</p>
+      <p style="font-size:13px;color:var(--sl);font-weight:600;line-height:1.6;margin-top:7px">사진과 체크 내용을 회차 순서에 맞춰 정리합니다</p>
+    </div>
+    <div class="progress" style="width:180px"><div class="progress-fill" id="send-prog"></div></div>
+  </div>
+  <div class="s-bot"></div>
+</div>
+
+<!-- ══════════════ 전송 완료 ══════════════ -->
+<div class="scr" id="sent">
+  <div class="s-top"></div>
+  <div class="abar" style="border-bottom:none"><div style="width:44px"></div><span class="abar-title"></span><div style="width:44px"></div></div>
+  <div class="scroll px16" style="padding-top:8px">
+    <div style="width:64px;height:64px;border-radius:20px;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:20px;box-shadow:0 12px 26px rgba(38,113,234,.28)">
+      <svg style="width:30px;height:30px"><use href="#i-check"/></svg>
+    </div>
+    <h2 style="font-size:25px;font-weight:800;color:var(--id);letter-spacing:-.035em;line-height:1.32">병원에 전달했습니다</h2>
+    <p style="font-size:13.5px;color:var(--sl);font-weight:600;line-height:1.65;margin-top:11px">8월 3일 09:43 · 4회차 기록<br>진료 시간 안에 원장님이 확인하고 회신합니다.</p>
+
+    <div class="card" style="margin-top:20px">
+      <p style="font-size:12px;font-weight:800;color:var(--st);margin-bottom:12px">보낸 내용</p>
+      <div style="display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--hls)">
+        <span style="font-size:13.5px;font-weight:600;color:var(--ink)">사진</span><span style="font-size:13px;font-weight:700;color:var(--sl)">2장 · 팔 접힘부</span></div>
+      <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--hls)">
+        <span style="font-size:13.5px;font-weight:600;color:var(--ink)">상태 체크</span><span style="font-size:13px;font-weight:700;color:var(--sl)">5개 항목</span></div>
+      <div style="display:flex;justify-content:space-between;padding-top:10px">
+        <span style="font-size:13.5px;font-weight:600;color:var(--ink)">회차</span><span style="font-size:13px;font-weight:700;color:var(--p)">4 / 6회</span></div>
+    </div>
+
+    <div class="card-soft" style="margin-top:12px">
+      <p style="font-size:13.5px;font-weight:800;color:var(--id);margin-bottom:6px;letter-spacing:-.02em">회신이 오면 알려드립니다</p>
+      <p style="font-size:13px;color:var(--sl);font-weight:600;line-height:1.65">회신 전까지는 지금 쓰는 연고와 보습제를 그대로 쓰세요. 다음 기록은 8월 7일입니다.</p>
+    </div>
+
+    <div class="card-soft" style="margin-top:10px;display:flex;align-items:center;gap:12px;cursor:pointer" onclick="goTab('chat')">
+      <span style="font-size:19px">💬</span>
+      <p style="flex:1;font-size:13px;color:var(--sl);font-weight:600;line-height:1.55">회신을 기다리는 동안 궁금한 건 <b style="color:var(--p);font-weight:800">상담 탭</b>에서 간호사에게 물어보세요</p>
+      <svg style="width:18px;height:18px;color:var(--st)"><use href="#i-chev"/></svg>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:9px;margin:18px 0 20px">
+      <button class="btn btn-p" onclick="goTab('trend')">경과 보기</button>
+      <button class="btn btn-g" onclick="goTab('home')">홈으로</button>
+    </div>
+  </div>
+  <div class="s-bot"></div>
+</div>
+
+<!-- ══════════════ 긴급 안내 ══════════════ -->
+<div class="scr" id="urgent" style="background:#FFF8F5">
+  <div class="s-top"></div>
+  <div class="abar" style="background:transparent;border-bottom:none">
+    <button class="ibtn" onclick="back()" style="background:#fff"><svg><use href="#i-back"/></svg></button>
+    <span class="abar-title"></span><div style="width:44px"></div>
+  </div>
+  <div class="scroll px16" style="padding-top:8px">
+    <div style="width:64px;height:64px;border-radius:20px;background:var(--crit);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:20px;box-shadow:0 12px 26px rgba(239,68,68,.28)">🚨</div>
+    <h2 style="font-size:24px;font-weight:800;color:#B4402C;letter-spacing:-.035em;line-height:1.34">지금 병원에<br>전화해 주세요</h2>
+    <p style="font-size:13.5px;color:#8A4A3E;font-weight:600;line-height:1.65;margin-top:12px">진물이나 피가 많다고 체크하셨습니다. 아토피에서 이런 경우는 2차 감염일 수 있어, 사진을 보내고 회신을 기다리는 것보다 바로 확인받는 편이 안전합니다.</p>
+
+    <div class="card" style="margin-top:20px;border-color:#FBE0D6">
+      <p style="font-size:12px;font-weight:800;color:var(--st);margin-bottom:10px">울산 O 피부과</p>
+      <p style="font-size:20px;font-weight:800;color:var(--id);letter-spacing:-.02em">052-000-0000</p>
+      <p style="font-size:12.5px;color:var(--sl);font-weight:600;margin-top:7px">진료 09:30–18:30 · 점심 13:00–14:00</p>
+      <button class="btn btn-crit" style="margin-top:14px" onclick="toast('전화 앱으로 연결됩니다')"><svg><use href="#i-phone"/></svg>지금 전화하기</button>
+    </div>
+
+    <div class="card-soft" style="margin-top:12px;background:#fff;border-color:#F3E4DE">
+      <p style="font-size:13px;font-weight:800;color:var(--id);margin-bottom:7px">이런 게 함께 있으면 더 급합니다</p>
+      <p style="font-size:12.5px;color:var(--sl);font-weight:600;line-height:1.65">열이 나거나, 노란 딱지가 앉거나, 하루 만에 넓게 번지는 경우입니다. 진료 시간이 아니면 야간 진료 병원이나 응급실을 이용하세요.</p>
+    </div>
+
+    <button class="btn btn-g" style="margin:18px 0 20px" onclick="renderReview();go('review')">기록도 함께 보내기</button>
+  </div>
+  <div class="s-bot"></div>
+</div>
+
+<!-- ══════════════ 경과 ══════════════ -->
+<div class="scr" id="trend">
+  <div class="s-top"></div>
+  <div class="abar" style="padding:0 16px">
+    <span style="font-size:16px;font-weight:800;color:var(--id);letter-spacing:-.02em">경과 · 아토피 피부염</span>
+    <div style="flex:1"></div>
+    <span class="badge bdg-p">4회 기록</span>
+  </div>
+  <div class="scroll px16" style="padding-top:14px">
+
+    <p class="sh" style="padding-top:0">회차별 같은 부위</p>
+    <div class="sess">
+      <div>
+        <div class="pho"><div class="roi" style="opacity:.95"></div><div class="ring"></div></div>
+        <div class="bar" style="background:var(--l1)"></div><div class="lb">D+3</div>
+      </div>
+      <div>
+        <div class="pho"><div class="roi" style="opacity:.62"></div><div class="ring"></div></div>
+        <div class="bar" style="background:var(--l1)"></div><div class="lb">D+7</div>
+      </div>
+      <div>
+        <div class="pho"><div class="roi" style="opacity:.34"></div><div class="ring"></div></div>
+        <div class="bar" style="background:var(--l2)"></div><div class="lb">D+10</div>
+      </div>
+      <div class="now">
+        <div class="pho"><div class="roi" style="opacity:.58"></div><div class="ring"></div></div>
+        <div class="bar" style="background:var(--l3)"></div><div class="lb">D+14</div>
+      </div>
+    </div>
+    <p style="font-size:11.5px;color:var(--st);font-weight:600;line-height:1.55;margin-top:10px">색이 진해질수록 최근 회차입니다. 원장님도 같은 순서로 봅니다.</p>
+
+    <p class="sh">가장 좋았던 때와 지금</p>
+    <div style="display:flex;gap:9px">
+      <div style="flex:1">
+        <div class="pho" style="height:132px;border-radius:16px"><div class="roi" style="opacity:.34"></div><span class="tag">D+10 · 7.30</span></div>
+      </div>
+      <div style="flex:1">
+        <div class="pho" style="height:132px;border-radius:16px;outline:2.5px solid var(--p);outline-offset:-2.5px"><div class="roi" style="opacity:.58"></div><span class="tag" style="background:var(--p)">D+14 · 오늘</span></div>
+      </div>
+    </div>
+
+    <p class="sh">체크 항목 추이</p>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:10px">
+        <span style="display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--sl)"><span style="width:14px;height:3px;background:var(--l3);border-radius:2px"></span>가려움</span>
+        <span style="display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--sl)"><span style="width:14px;height:3px;background:var(--l1);border-radius:2px"></span>잠 설친 날</span>
+        <span style="margin-left:auto;font-size:10.5px;font-weight:700;color:var(--st)">위 = 심함</span>
+      </div>
+      <svg viewBox="0 0 300 122" style="width:100%;height:auto;display:block">
+        <g stroke="#EEF2F7" stroke-width="1"><path d="M0 10h300M0 40h300M0 70h300M0 96h300"/></g>
+        <polyline class="trend-line" id="tl1" points="26,14 116,40 206,70 280,40" fill="none" stroke="var(--l3)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline class="trend-line" id="tl2" points="26,24 116,52 206,82 280,52" fill="none" stroke="var(--l1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="280" cy="40" r="5" fill="var(--l3)"/><circle cx="280" cy="52" r="5" fill="var(--l1)"/>
+        <g font-size="10" font-weight="700" fill="#94A3B8" font-family="Pretendard">
+          <text x="14" y="118">D+3</text><text x="104" y="118">D+7</text>
+          <text x="192" y="118">D+10</text><text x="264" y="118">D+14</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="card" style="margin-top:10px">
+      <p style="font-size:12px;font-weight:800;color:var(--st);margin-bottom:4px">지난 회차(D+10)와 비교</p>
+      <div class="chg"><span class="nm">가려움</span><span class="fr">조금</span><span class="ar">→</span><span class="to">자주</span><span class="tg badge bdg-att">늘었음</span></div>
+      <div class="chg"><span class="nm">잠 설친 날</span><span class="fr">1~2일</span><span class="ar">→</span><span class="to">3~4일</span><span class="tg badge bdg-att">늘었음</span></div>
+      <div class="chg"><span class="nm">붉기</span><span class="fr">약함</span><span class="ar">→</span><span class="to">보통</span><span class="tg badge bdg-att">늘었음</span></div>
+      <div class="chg"><span class="nm">진물·피</span><span class="fr">없음</span><span class="ar">→</span><span class="to">조금</span><span class="tg badge bdg-att">늘었음</span></div>
+      <div class="chg"><span class="nm">연고 사용</span><span class="fr">거의 매일</span><span class="ar">→</span><span class="to">가끔</span><span class="tg badge bdg-crit">줄었음</span></div>
+    </div>
+
+    <div class="info-banner" style="margin-top:12px">
+      <span style="font-size:13px;line-height:1.2">ℹ️</span>
+      <p class="info-banner-text">이 화면은 보내신 기록을 시간순으로 정리한 것입니다. 왜 나빠졌는지에 대한 판단은 아니며, 원장님 회신에서 확인해 주세요.</p>
+    </div>
+
+    <p class="sh">원장님 회신</p>
+    <div class="hi-item" onclick="go('reply-visit')">
+      <div class="hi-thumb" style="background:rgba(239,68,68,.1);display:flex;align-items:center;justify-content:center;font-size:19px">🔔</div>
+      <div class="hi-info"><div class="hi-top"><span class="hi-name">재내원 권고</span><span class="badge bdg-crit">확인 필요</span></div>
+        <div class="hi-date">오늘 18:09 · D+14 기록</div></div>
+      <svg style="width:18px;height:18px;color:var(--st)"><use href="#i-chev"/></svg>
+    </div>
+    <div class="hi-item" onclick="go('reply-ok')">
+      <div class="hi-thumb" style="background:rgba(16,185,129,.1);display:flex;align-items:center;justify-content:center;font-size:19px">✅</div>
+      <div class="hi-info"><div class="hi-top"><span class="hi-name">지금 약을 그대로 유지</span><span class="badge bdg-n">확인함</span></div>
+        <div class="hi-date">7월 30일 · D+10 기록</div></div>
+      <svg style="width:18px;height:18px;color:var(--st)"><use href="#i-chev"/></svg>
+    </div>
+    <div class="hi-item" style="margin-bottom:20px" onclick="go('reply-ok')">
+      <div class="hi-thumb" style="background:var(--sf);display:flex;align-items:center;justify-content:center;font-size:19px">💬</div>
+      <div class="hi-info"><div class="hi-top"><span class="hi-name">보습 횟수를 늘려 보세요</span><span class="badge bdg-n">확인함</span></div>
+        <div class="hi-date">7월 23일 · D+3 기록</div></div>
+      <svg style="width:18px;height:18px;color:var(--st)"><use href="#i-chev"/></svg>
+    </div>
+  </div>
+  <div class="s-bot"></div>
+</div>
+
+<!-- ══════════════ 상담 (신규) ══════════════ -->
+<div class="scr" id="chat">
+  <div class="s-top" style="background:#fff"></div>
+  <div class="chat-head">
+    <div class="chat-av">김영</div>
+    <div style="flex:1;min-width:0">
+      <div style="display:flex;align-items:center;gap:7px">
+        <span style="font-size:15px;font-weight:800;color:var(--id);letter-spacing:-.02em">김O영 간호사</span>
+        <span class="badge bdg-n" style="font-size:10px;padding:2px 7px">피부과 전담</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:2px">
+        <span class="chat-on">상담 가능</span>
+        <span style="font-size:11.5px;color:var(--st);font-weight:600">평일 09:30–18:30</span>
+      </div>
+    </div>
+    <button class="ibtn" onclick="toast('052-000-0000 · 울산 O 피부과')"><svg><use href="#i-phone"/></svg></button>
+  </div>
+
+  <div class="chat-scroll" id="chat-body">
+    <span class="day">8월 3일</span>
+
+    <div class="sysmsg">
+      <span style="font-size:13px;line-height:1.3">💬</span>
+      <p>상담은 병원 직원이 답합니다. 연고 바르는 법, 목욕·보습, 예약처럼 <b style="color:var(--ink);font-weight:800">진료가 아닌 것</b>을 도와드립니다. 진단이나 약 변경은 원장님께 전달해 회신으로 답합니다.</p>
+    </div>
+
+    <div class="msg me">
+      <div class="bub">연고를 바르면 화하게 따가운데 계속 발라도 되나요?</div>
+      <span class="tm">09:12</span>
+    </div>
+
+    <div class="msg you">
+      <div class="who">김O영 <span class="rl">간호사</span></div>
+      <div class="bub">바른 직후 몇 분 따끔한 느낌은 흔합니다. 다만 10분이 넘게 계속되거나 붉기가 더 심해지면 멈추고 사진을 보내주세요.</div>
+      <span class="tm">09:15</span>
+    </div>
+
+    <div class="msg me">
+      <div class="bub">보습제는 하루에 몇 번 바르는 게 좋아요?</div>
+      <span class="tm">09:20</span>
+    </div>
+
+    <div class="msg you">
+      <div class="who">김O영 <span class="rl">간호사</span></div>
+      <div class="bub">하루 2번 이상이요. 특히 씻고 3분 안에 한 번은 꼭 발라주세요. 향료 없는 제품이면 브랜드는 크게 상관없습니다.</div>
+      <span class="tm">09:22</span>
+    </div>
+
+    <div class="msg me">
+      <div class="bub">연고를 더 센 걸로 바꿔주실 수 있나요?</div>
+      <span class="tm">09:31</span>
+    </div>
+
+    <div class="msg you">
+      <div class="who">김O영 <span class="rl">간호사</span></div>
+      <div class="bub">약 변경은 제가 답할 수 없어서 원장님께 전달했습니다. 오늘 진료 중에 확인하고 답 드립니다.</div>
+      <span class="tm">09:33</span>
+    </div>
+
+    <div class="sysmsg">
+      <span style="font-size:13px;line-height:1.3">↗</span>
+      <p>약 변경 문의를 <b style="color:var(--ink);font-weight:800">김O진 원장</b>에게 전달했습니다 · 09:33</p>
+    </div>
+
+    <div class="msg you">
+      <div class="who">김O진 <span class="rl doc">원장</span></div>
+      <div class="bub">지금 연고는 2주까지 유지해 보겠습니다. 오늘 보내주신 사진에서 붉기가 조금 늘었는데, 연고를 가끔 바르셨다고 체크해 주셨어요. 먼저 매일 바르는 것부터 맞춰봅시다.</div>
+      <span class="tm">10:04</span>
+    </div>
+  </div>
+
+  <div class="faq">
+    <button onclick="sendChat('목욕은 매일 해도 되나요?')">목욕·샤워</button>
+    <button onclick="sendChat('보습제는 어떤 걸 쓰면 되나요?')">보습제</button>
+    <button onclick="sendChat('연고는 얼마나 두껍게 바르나요?')">연고 바르는 법</button>
+    <button onclick="sendChat('예약 날짜를 바꾸고 싶어요')">예약 변경</button>
+    <button onclick="sendChat('상담이랑 기록 전달에 비용이 드나요?')">비용</button>
+    <button onclick="sendChat('먹으면 안 되는 음식이 있나요?')">음식</button>
+  </div>
+
+  <div class="chat-input">
+    <button class="att" onclick="toast('사진을 첨부하면 상담 기록에 함께 남습니다')">📎</button>
+    <textarea id="chat-in" rows="1" placeholder="궁금한 점을 물어보세요" oninput="onChatType(this)"></textarea>
+    <button class="send" id="chat-send" onclick="sendFromInput()" disabled><svg><use href="#i-send"/></svg></button>
+  </div>
+  <div style="height:58px;flex-shrink:0"></div>
+</div>
+
+<!-- ══════════════ 회신 · 유지 ══════════════ -->
+<div class="scr" id="reply-ok">
+  <div class="s-top"></div>
+  <div class="abar">
+    <button class="ibtn" onclick="back()"><svg><use href="#i-back"/></svg></button>
+    <span class="abar-title">원장님 회신</span>
+    <div style="width:44px"></div>
+  </div>
+  <div class="scroll px16" style="padding-top:14px">
+    <div class="card" style="background:rgba(16,185,129,.06);border-color:rgba(16,185,129,.22)">
+      <span class="badge bdg-ok" style="margin-bottom:12px">✓ 재내원 불필요</span>
+      <h2 style="font-size:21px;font-weight:800;color:#0B6B4F;letter-spacing:-.03em;line-height:1.36">오시지 않아도 됩니다<br>지금 약을 그대로 유지하세요</h2>
+      <p style="font-size:13.5px;color:#177C5E;font-weight:600;line-height:1.65;margin-top:11px">가려움과 붉기가 줄고 있습니다. 연고는 처방 기간까지 그대로 쓰시고, 8월 3일에 한 번 더 기록을 보내주세요.</p>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <p style="font-size:12px;font-weight:800;color:var(--st);margin-bottom:11px">원장 메모</p>
+      <p style="font-size:14px;color:var(--ink);font-weight:600;line-height:1.7">좋아졌다고 연고를 먼저 끊지 마세요. 아토피는 붉기가 사라진 뒤에도 며칠 더 바르는 편이 재발을 줄입니다. 보습제는 하루 2번 이상 계속하세요.</p>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--hls);display:flex;align-items:center;gap:10px">
+        <div style="width:34px;height:34px;border-radius:50%;background:var(--ps);color:var(--p);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800">김</div>
+        <div><p style="font-size:13px;font-weight:800;color:var(--id)">김O진 원장</p>
+          <p style="font-size:11.5px;color:var(--st);font-weight:600">울산 O 피부과 · 7월 30일 17:22</p></div>
+      </div>
+    </div>
+
+    <div class="card-soft" style="margin-top:12px">
+      <p style="font-size:13px;font-weight:800;color:var(--id);margin-bottom:9px">이 회신이 참고한 기록</p>
+      <div style="display:flex;gap:7px">
+        <div class="pho" style="width:52px;height:52px;border-radius:11px"><div class="roi" style="opacity:.34"></div></div>
+        <div class="pho" style="width:52px;height:52px;border-radius:11px"><div class="roi" style="opacity:.32;left:24%"></div></div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+          <p style="font-size:12.5px;font-weight:700;color:var(--ink)">D+10 기록 · 7월 30일</p>
+          <p style="font-size:11.5px;color:var(--st);font-weight:600;margin-top:2px">사진 2장 · 체크 5항목</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:9px;margin:18px 0 20px">
+      <button class="btn btn-g" onclick="goTab('trend')">전체 경과 보기</button>
+    </div>
+  </div>
+  <div class="s-bot"></div>
+</div>
+
+<!-- ══════════════ 회신 · 재내원 권고 ══════════════ -->
+<div class="scr" id="reply-visit">
+  <div class="s-top"></div>
+  <div class="abar">
+    <button class="ibtn" onclick="back()"><svg><use href="#i-back"/></svg></button>
+    <span class="abar-title">원장님 회신</span>
+    <div style="width:44px"></div>
+  </div>
+  <div class="scroll px16" style="padding-top:14px">
+    <div class="card" style="background:#FFF8F5;border-color:#FBE0D6">
+      <span class="badge bdg-crit" style="margin-bottom:12px">! 재내원 권고</span>
+      <h2 style="font-size:22px;font-weight:800;color:#B4402C;letter-spacing:-.035em;line-height:1.34">8월 6일 전에<br>한 번 들러 주세요</h2>
+      <p style="font-size:13.5px;color:#8A4A3E;font-weight:600;line-height:1.65;margin-top:11px">붉기와 진물이 다시 늘었고, 진물이 생긴 부위는 직접 봐야 2차 감염인지 판단할 수 있습니다. 약을 바꿀지도 그때 정하겠습니다.</p>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <p style="font-size:12px;font-weight:800;color:var(--st);margin-bottom:11px">원장 메모</p>
+      <p style="font-size:14px;color:var(--ink);font-weight:600;line-height:1.7">오늘부터 다시 매일 연고를 바르시고, 긁어서 진물이 나는 곳은 밴드로 덮지 마세요. 오시기 전에 열이 나면 예약 시간을 앞당겨 전화 주세요.</p>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--hls);display:flex;align-items:center;gap:10px">
+        <div style="width:34px;height:34px;border-radius:50%;background:var(--ps);color:var(--p);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800">김</div>
+        <div><p style="font-size:13px;font-weight:800;color:var(--id)">김O진 원장</p>
+          <p style="font-size:11.5px;color:var(--st);font-weight:600">울산 O 피부과 · 오늘 18:09</p></div>
+      </div>
+    </div>
+
+    <p class="sh">예약할 수 있는 시간</p>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <button class="btn btn-g" style="justify-content:space-between;padding:15px 18px" onclick="toast('8월 5일 10:30로 예약을 요청했습니다')">
+        <span style="font-size:14.5px;font-weight:800;color:var(--id)">8월 5일 (수) 10:30</span>
+        <span style="font-size:12.5px;font-weight:700;color:var(--p)">선택</span>
+      </button>
+      <button class="btn btn-g" style="justify-content:space-between;padding:15px 18px" onclick="toast('8월 5일 15:00로 예약을 요청했습니다')">
+        <span style="font-size:14.5px;font-weight:800;color:var(--id)">8월 5일 (수) 15:00</span>
+        <span style="font-size:12.5px;font-weight:700;color:var(--p)">선택</span>
+      </button>
+      <button class="btn btn-g" style="justify-content:space-between;padding:15px 18px" onclick="toast('8월 6일 09:40로 예약을 요청했습니다')">
+        <span style="font-size:14.5px;font-weight:800;color:var(--id)">8월 6일 (목) 09:40</span>
+        <span style="font-size:12.5px;font-weight:700;color:var(--p)">선택</span>
+      </button>
+    </div>
+
+    <div class="info-banner" style="margin-top:12px">
+      <span style="font-size:13px;line-height:1.2">📎</span>
+      <p class="info-banner-text">예약을 잡으면 지금까지 보낸 4회차 기록이 진료 화면에 함께 뜹니다. 처음부터 다시 설명하지 않아도 됩니다.</p>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:9px;margin:16px 0 20px">
+      <button class="btn btn-g" onclick="goTab('chat')"><svg><use href="#i-chat"/></svg>상담으로 물어보기</button>
+    </div>
+  </div>
+  <div class="s-bot"></div>
+</div>
+
+<!-- ══════════════ 내 정보 ══════════════ -->
+<div class="scr" id="profile" style="background:var(--sf)">
+  <div class="s-top" style="background:#fff"></div>
+  <div class="abar"><div style="width:44px"></div><span class="abar-title">내 정보</span><div style="width:44px"></div></div>
+  <div class="scroll px16" style="padding-top:14px">
+    <div class="card" style="display:flex;align-items:center;gap:14px">
+      <div style="width:52px;height:52px;border-radius:16px;background:var(--ps);color:var(--p);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800">김</div>
+      <div style="flex:1">
+        <p style="font-size:17px;font-weight:800;color:var(--id);letter-spacing:-.02em">김O우</p>
+        <p style="font-size:12.5px;color:var(--sl);font-weight:600;margin-top:2px">울산 O 피부과 연동 중 · 코드 7K294B</p>
+      </div>
+    </div>
+
+    <p class="sh">진행 중인 경과 관찰</p>
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+        <span style="font-size:15px;font-weight:800;color:var(--id);letter-spacing:-.02em">아토피 피부염</span>
+        <span class="badge bdg-p">D+14</span>
+      </div>
+      <p style="font-size:12.5px;color:var(--sl);font-weight:600;margin-bottom:11px">오른쪽 팔 접힘부 · 진단 7월 20일</p>
+      <div class="session-bar">
+        <i style="background:var(--l1)"></i><i style="background:var(--l1)"></i>
+        <i style="background:var(--l2)"></i><i style="background:var(--l3)"></i><i></i><i></i>
+      </div>
+      <p style="font-size:12.5px;color:var(--sl);font-weight:600;margin-top:11px">4 / 6회 기록 · 8월 17일에 끝납니다</p>
+    </div>
+
+    <p class="sh">알림</p>
+    <div class="card" style="padding:6px 18px">
+      <div class="pr-row">
+        <div class="pr-icon">🔔</div>
+        <div style="flex:1"><p class="pr-label">기록할 날 알려주기</p><p class="pr-meta">8월 7일 오전 9시</p></div>
+        <label class="tgl-sw"><input type="checkbox" checked><span class="tgl-track"></span></label>
+      </div>
+      <div class="pr-row">
+        <div class="pr-icon">💬</div>
+        <div style="flex:1"><p class="pr-label">회신·상담 알림</p><p class="pr-meta">답이 오면 바로</p></div>
+        <label class="tgl-sw"><input type="checkbox" checked><span class="tgl-track"></span></label>
+      </div>
+      <div class="pr-row">
+        <div class="pr-icon">🛁</div>
+        <div style="flex:1"><p class="pr-label">보습 알림</p><p class="pr-meta">목욕 시간에 맞춰 하루 1회</p></div>
+        <label class="tgl-sw"><input type="checkbox"><span class="tgl-track"></span></label>
+      </div>
+    </div>
+
+    <p class="sh">내 사진과 기록</p>
+    <div class="card" style="padding:6px 18px">
+      <div class="pr-row" onclick="toast('사진 8장 · 기록 4회가 저장되어 있습니다')">
+        <div class="pr-icon">🖼</div><span class="pr-label">저장된 사진 보기</span>
+        <span class="pr-meta">8장</span><svg style="width:18px;height:18px;color:var(--st)"><use href="#i-chev"/></svg>
+      </div>
+      <div class="pr-row" onclick="goTab('chat')">
+        <div class="pr-icon">💬</div><span class="pr-label">상담 내역</span>
+        <span class="pr-meta">6건</span><svg style="width:18px;height:18px;color:var(--st)"><use href="#i-chev"/></svg>
+      </div>
+      <div class="pr-row" onclick="toast('삭제하면 병원 화면에서도 함께 사라집니다')">
+        <div class="pr-icon" style="background:rgba(239,68,68,.1)">🗑</div>
+        <span class="pr-label" style="color:var(--crit)">사진 전체 삭제</span>
+        <svg style="width:18px;height:18px;color:var(--st)"><use href="#i-chev"/></svg>
+      </div>
+    </div>
+
+    <p class="sh">병원</p>
+    <div class="card" style="padding:6px 18px">
+      <div class="pr-row" onclick="toast('052-000-0000 · 울산 O 피부과')">
+        <div class="pr-icon">🏥</div><span class="pr-label">울산 O 피부과</span>
+        <span class="pr-meta">전화</span><svg style="width:18px;height:18px;color:var(--st)"><use href="#i-chev"/></svg>
+      </div>
+      <div class="pr-row" onclick="toast('경과 관찰이 끝나면 연동이 자동 해제됩니다')">
+        <div class="pr-icon">🔗</div><span class="pr-label">연동 해제</span>
+        <svg style="width:18px;height:18px;color:var(--st)"><use href="#i-chev"/></svg>
+      </div>
+    </div>
+
+    <div class="card-soft" style="margin:16px 0 20px;text-align:center">
+      <span class="logo" style="font-size:15px;margin-bottom:9px"><svg viewBox="-5 -5 106 74"><use href="#dg" fill="var(--l1)"/><use href="#dg" x="15" fill="var(--gap)" stroke="var(--gap)" stroke-width="6"/><use href="#dg" x="15" fill="var(--l2)"/><use href="#dg" x="30" fill="var(--gap)" stroke="var(--gap)" stroke-width="6"/><use href="#dg" x="30" fill="var(--l3)"/></svg><span class="wm">SKIN <i>DOC</i></span></span>
+      <p style="font-size:11.5px;color:var(--st);font-weight:600;line-height:1.7">v1.1 · 이 앱은 진단하지 않습니다.<br>기록을 정리해 병원에 전달하고, 판단은 담당 의사가 합니다.</p>
+    </div>
+  </div>
+  <div class="s-bot"></div>
+</div>
+
+<div id="toast"></div>
+
+<nav class="tabs" id="tabs" style="display:none">
+  <button class="tab on" data-t="home" onclick="goTab('home')"><svg><use href="#i-home"/></svg><span class="tl">홈</span></button>
+  <button class="tab" data-t="guide" onclick="goTab('guide')"><svg><use href="#i-cam"/></svg><span class="tl">기록</span></button>
+  <button class="tab" data-t="trend" onclick="goTab('trend')"><svg><use href="#i-layer"/></svg><span class="tl">경과</span></button>
+  <button class="tab" data-t="chat" onclick="goTab('chat')" style="position:relative"><svg><use href="#i-chat"/></svg><span class="tl">상담</span><span id="chat-dot" style="position:absolute;top:9px;right:24px;width:6px;height:6px;border-radius:50%;background:var(--crit)"></span></button>
+  <button class="tab" data-t="profile" onclick="goTab('profile')"><svg><use href="#i-user"/></svg><span class="tl">내 정보</span></button>
+</nav>
+
+</div><!-- /#device -->
+</div><!-- /#page -->
+
+<script>
+/* ═══════════ 화면 전환 ═══════════ */
+const DUR = 220;
+const NO_TABS = ['splash','onboard','link','camera','q-loading','q-pass','q-fail','check','review','sending','urgent'];
+const TAB_OF = {home:'home',guide:'guide',trend:'trend',chat:'chat',profile:'profile'};
+let _hist = ['splash'], _lock = false;
+
+function clearFx(el){ el.style.removeProperty('transition'); el.style.removeProperty('transform'); }
+function syncChrome(id){
+  document.getElementById('tabs').style.display = NO_TABS.includes(id) ? 'none' : 'flex';
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.t === TAB_OF[id]));
+}
+function _trans(outId, inId, inFrom, outTo){
+  if (_lock) return false;
+  const out = document.getElementById(outId), inn = document.getElementById(inId);
+  if (!out || !inn || out === inn) return false;
+  _lock = true;
+  inn.style.transition = 'none';
+  inn.style.transform = inFrom;
+  inn.classList.add('on');
+  void inn.offsetHeight;
+  inn.style.transition = `transform ${DUR}ms cubic-bezier(.4,0,.2,1)`;
+  out.style.transition = `transform ${DUR}ms cubic-bezier(.4,0,.2,1)`;
+  inn.style.transform = 'translateX(0)';
+  out.style.transform = outTo;
+  syncChrome(inId);
+  setTimeout(() => {
+    out.classList.remove('on'); clearFx(out); clearFx(inn);
+    const sc = inn.querySelector('.scroll'); if (sc) sc.scrollTop = 0;
+    _lock = false;
+    onEnter(inId);
+  }, DUR + 10);
+  return true;
+}
+function go(id){
+  const cur = _hist[_hist.length - 1];
+  if (cur === id) return;
+  if (_trans(cur, id, 'translateX(100%)', 'translateX(-28%)')) _hist.push(id);
+}
+function back(){
+  if (_hist.length <= 1 || _lock) return;
+  const cur = _hist.pop(), prev = _hist[_hist.length - 1];
+  _trans(cur, prev, 'translateX(-28%)', 'translateX(100%)');
+}
+function goTab(id){
+  if (_lock) return;
+  const cur = document.querySelector('.scr.on');
+  if (cur && cur.id === id) return;
+  if (cur){ cur.classList.remove('on'); clearFx(cur); }
+  const inn = document.getElementById(id);
+  inn.classList.add('on');
+  const sc = inn.querySelector('.scroll'); if (sc) sc.scrollTop = 0;
+  _hist = [id];
+  syncChrome(id);
+  onEnter(id);
+}
+
+/* ═══════════ 화면별 연출 ═══════════ */
+let _timers = [];
+function later(fn, ms){ _timers.push(setTimeout(fn, ms)); }
+function onEnter(id){
+  _timers.forEach(clearTimeout); _timers = [];
+
+  if (id === 'splash') later(() => go('onboard'), 1500);
+
+  if (id === 'camera'){
+    document.getElementById('cam-count').textContent = _shots + 1;
+    document.getElementById('cam-left').textContent = (2 - _shots) + '컷';
+  }
+
+  if (id === 'q-loading'){
+    const seq = [['ls1','ls1s'],['ls2','ls2s'],['ls3','ls3s']];
+    seq.forEach(([i,s],n) => {
+      document.getElementById(i).className = 'lstep-icon' + (n === 0 ? ' act' : '');
+      document.getElementById(s).className = 'lstep-st ' + (n === 0 ? 'act' : 'wait');
+      document.getElementById(s).style.color = '';
+      document.getElementById(s).textContent = n === 0 ? '확인 중' : '대기';
+    });
+    document.getElementById('ls3').textContent = '🎯';
+    seq.forEach(([i,s],n) => later(() => {
+      document.getElementById(i).className = 'lstep-icon done';
+      document.getElementById(s).className = 'lstep-st done';
+      document.getElementById(s).textContent = '좋음';
+      const nx = seq[n+1];
+      if (nx){
+        document.getElementById(nx[0]).className = 'lstep-icon act';
+        document.getElementById(nx[1]).className = 'lstep-st act';
+        document.getElementById(nx[1]).textContent = '확인 중';
+      }
+    }, 700 + n * 620));
+
+    if (!_alignOK){
+      later(() => {
+        document.getElementById('ls3').className = 'lstep-icon';
+        document.getElementById('ls3').textContent = '⚠️';
+        document.getElementById('ls3s').className = 'lstep-st';
+        document.getElementById('ls3s').style.color = 'var(--crit)';
+        document.getElementById('ls3s').textContent = '확인 못 함';
+      }, 1950);
+      later(() => go('q-fail'), 2500);
+    } else later(() => go('q-pass'), 2500);
+  }
+
+  if (id === 'q-pass'){
+    const p = document.getElementById('qpass-prog');
+    p.style.width = '0';
+    later(() => p.style.width = '100%', 120);
+    later(() => go('check'), 1700);
+  }
+
+  if (id === 'sending'){
+    const p = document.getElementById('send-prog');
+    p.style.width = '0';
+    later(() => p.style.width = '100%', 150);
+    later(() => go('sent'), 1500);
+  }
+
+  if (id === 'trend'){
+    ['tl1','tl2'].forEach(k => document.getElementById(k).classList.remove('on'));
+    later(() => ['tl1','tl2'].forEach((k,i) =>
+      later(() => document.getElementById(k).classList.add('on'), i * 220)), 200);
+  }
+
+  if (id === 'chat'){
+    document.getElementById('chat-dot').style.display = 'none';
+    const b = document.getElementById('chat-body');
+    later(() => b.scrollTop = b.scrollHeight, 30);
+  }
+}
+
+/* ═══════════ 온보딩 ═══════════ */
+let _ob = 0;
+function obNext(){
+  const s = document.querySelectorAll('.ob-slide'), d = document.querySelectorAll('#ob-dots .ob-dot');
+  if (_ob < s.length - 1){
+    s[_ob].classList.remove('on'); _ob++; s[_ob].classList.add('on');
+    d.forEach((x,i) => x.classList.toggle('on', i === _ob));
+    if (_ob === s.length - 1) document.getElementById('ob-btn').textContent = '코드 입력하기';
+  } else go('link');
+}
+
+/* ═══════════ 카메라 ═══════════ */
+let _shots = 0, _ghost = true, _alignOK = true;
+function toggleGhost(){
+  _ghost = !_ghost;
+  document.getElementById('ghost').style.opacity = _ghost ? '1' : '0';
+  document.getElementById('ghost-btn').classList.toggle('off', !_ghost);
+  document.getElementById('pill-align').style.opacity = _ghost ? '1' : '0';
+}
+function reshoot(){ if (!_ghost) toggleGhost(); _shots = 0; go('camera'); }
+function shoot(){
+  _shots++;
+  _alignOK = _ghost;
+  if (_shots < 2){
+    document.getElementById('cam-count').textContent = 2;
+    document.getElementById('cam-left').textContent = '1컷';
+    toast('1컷 찍었습니다 · 이번엔 가장 심한 곳을 가까이');
+    return;
+  }
+  _shots = 0;
+  go('q-loading');
+}
+
+/* ═══════════ 문진 ═══════════ */
+const QA = { memo:'' };
+const KEYS = ['가려움','수면 방해','붉기','진물·피','약 사용'];
+const TONE = {
+  '가려움':{'없음':'ok','조금':'att','자주':'att','계속':'crit'},
+  '수면 방해':{'없음':'ok','1~2일':'att','3~4일':'att','거의 매일':'crit'},
+  '붉기':{'없음':'ok','약함':'att','보통':'att','심함':'crit'},
+  '진물·피':{'없음':'ok','조금':'att','많음':'crit'},
+  '약 사용':{'매일':'ok','거의 매일':'ok','가끔':'att','거의 못 씀':'crit'}
+};
+function selQ(el){
+  const sec = el.closest('.qsection'), key = sec.dataset.q, multi = sec.dataset.multi;
+  const ansEl = sec.querySelector('.ans');
+  if (multi){
+    el.classList.toggle('on');
+    const picked = [...sec.querySelectorAll('.qchip.on')].map(b => b.textContent);
+    QA[key] = picked;
+    ansEl.textContent = picked.length ? picked.length + '개' : '여러 개 가능';
+    ansEl.classList.toggle('set', picked.length > 0);
+  } else {
+    sec.querySelectorAll('.qchip').forEach(b => b.classList.remove('on'));
+    el.classList.add('on');
+    QA[key] = el.textContent;
+    ansEl.textContent = el.textContent;
+    ansEl.classList.add('set');
+  }
+  document.getElementById('check-cnt').textContent = KEYS.filter(k => QA[k]).length + '/5';
+}
+function toReview(){
+  if (KEYS.filter(k => QA[k]).length < 5){ toast('5가지 항목을 모두 체크해 주세요'); return; }
+  if (QA['진물·피'] === '많음'){ go('urgent'); return; }
+  renderReview();
+  go('review');
+}
+function renderReview(){
+  const rows = KEYS.map(k => {
+    const v = QA[k] || '선택 전';
+    const cls = 'bdg-' + ((TONE[k] && TONE[k][v]) || 'n');
+    return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--hls)">
+      <span style="font-size:13.5px;font-weight:700;color:var(--ink)">${k}</span>
+      <span class="badge ${cls}">${v}</span></div>`;
+  });
+  const ex = (QA['추가 증상'] || []);
+  rows.push(`<div style="padding:11px 0"><p style="font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:8px">추가 증상</p>
+    <div style="display:flex;gap:5px;flex-wrap:wrap">${ex.length
+      ? ex.map(x => `<span class="badge bdg-n">${x}</span>`).join('')
+      : '<span style="font-size:13px;color:var(--st);font-weight:600">고른 항목 없음</span>'}</div></div>`);
+  document.getElementById('rv-list').innerHTML = rows.join('');
+  document.getElementById('rv-memo').textContent = QA.memo.trim() || '쓰지 않았습니다';
+}
+
+/* ═══════════ 상담 채팅 ═══════════ */
+const FAQ = [
+  {k:['목욕','샤워','씻','물 온도','때'], a:'미지근한 물로 10분 안에 씻고, 비누는 약산성으로 써주세요. 뜨거운 물과 때수건은 가려움을 더 키웁니다. 씻고 3분 안에 보습제를 바르는 게 가장 중요합니다.'},
+  {k:['보습','로션','크림','바세린'], a:'하루 2번 이상, 씻은 뒤 한 번은 꼭 발라주세요. 향료 없는 제품이면 브랜드는 크게 상관없습니다. 겨울엔 더 되직한 제품이 편합니다.'},
+  {k:['연고','두껍','얼마나 바','스테로이드 바'], a:'붉은 부위에만 얇게 펴서 하루 2번이요. 손가락 한 마디 정도가 손바닥 두 개 면적 기준입니다. 정상 피부까지 넓게 바르지 않으셔도 됩니다.'},
+  {k:['예약','날짜','시간 바꾸','변경하고'], a:'예약은 여기서 도와드립니다. 원하시는 날짜와 오전·오후만 알려주시면 확인해서 잡아드릴게요.'},
+  {k:['비용','진료비','보험','얼마','돈'], a:'경과 기록 전달과 상담에는 따로 비용이 없습니다. 병원에 오셔서 진료를 받으실 때만 진료비가 발생합니다.'},
+  {k:['음식','먹','식단','유제품','계란'], a:'특정 음식을 무조건 끊을 필요는 없습니다. 먹고 나서 확실히 나빠지는 게 있으면 그것만 적어두고 알려주세요. 원장님이 기록과 함께 봅니다.'},
+  {k:['운동','땀','수영'], a:'운동은 하셔도 됩니다. 땀이 마르기 전에 미지근한 물로 씻고 보습제를 바르면 됩니다. 수영장은 씻고 나와 보습을 꼭 해주세요.'},
+  {k:['긁','참기','잠','밤'], a:'밤에 심하면 손톱을 짧게 깎고, 얇은 면장갑이 도움이 됩니다. 차가운 수건을 몇 분 올리는 것도 괜찮습니다. 잠을 계속 설치면 기록에 그대로 체크해 주세요.'},
+  {k:['사진','어떻게 찍','촬영'], a:'연고 바르기 전에, 밝은 곳에서 화면 윤곽에 맞춰 찍어주세요. 기록 탭에 예시 사진이 있습니다.'}
+];
+const ESCALATE = ['바꿔','바꿀','바꾸','변경','끊','용량','줄여','늘려','센 걸','진단','처방','다른 약','먹는 약','주사'];
+const EMERGENCY = ['열이','열나','고름','딱지','번졌','번져','부었','부어','피가 계속'];
+
+function now(){
+  const d = new Date();
+  return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+}
+function esc(s){ return s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function chatEl(html){
+  const b = document.getElementById('chat-body');
+  const d = document.createElement('div');
+  d.innerHTML = html.trim();
+  const node = d.firstElementChild;
+  b.appendChild(node);
+  b.scrollTop = b.scrollHeight;
+  return node;
+}
+function onChatType(el){
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 88) + 'px';
+  document.getElementById('chat-send').disabled = !el.value.trim();
+}
+function sendFromInput(){
+  const el = document.getElementById('chat-in');
+  const t = el.value.trim();
+  if (!t) return;
+  el.value = ''; el.style.height = '40px';
+  document.getElementById('chat-send').disabled = true;
+  sendChat(t);
+}
+function sendChat(text){
+  if (document.querySelector('.scr.on').id !== 'chat') goTab('chat');
+  chatEl(`<div class="msg me"><div class="bub">${esc(text)}</div><span class="tm">${now()}</span></div>`);
+
+  const typing = chatEl('<div class="typing"><i></i><i></i><i></i></div>');
+  const reply = html => { typing.remove(); chatEl(html); };
+  const nurse = msg => reply(`<div class="msg you"><div class="who">김O영 <span class="rl">간호사</span></div><div class="bub">${msg}</div><span class="tm">${now()}</span></div>`);
+
+  const hit = s => s.some(w => text.includes(w));
+
+  setTimeout(() => {
+    if (hit(EMERGENCY)){
+      nurse('지금은 상담보다 전화가 빠릅니다. 052-000-0000으로 바로 연락 주세요. 2차 감염일 수 있어 직접 봐야 합니다.');
+      chatEl(`<div class="sysmsg warn"><span style="font-size:13px;line-height:1.3">🚨</span>
+        <p>이 증상은 상담으로 판단하지 않습니다. 진료 시간이 아니면 야간 진료 병원이나 응급실을 이용하세요.</p></div>`);
+      return;
+    }
+    if (hit(ESCALATE)){
+      nurse('약 변경이나 진단에 관한 건 제가 답할 수 없습니다. 원장님께 전달해 두겠습니다.');
+      chatEl(`<div class="sysmsg"><span style="font-size:13px;line-height:1.3">↗</span>
+        <p><b style="color:var(--ink);font-weight:800">김O진 원장</b>에게 전달했습니다 · ${now()} · 보통 진료 마감 전에 답이 옵니다</p></div>`);
+      setTimeout(() => chatEl(`<div class="msg you"><div class="who">김O진 <span class="rl doc">원장</span></div>
+        <div class="bub">보내주신 4회차 기록을 함께 보고 정하겠습니다. 지금은 처방한 연고를 매일 바르는 것부터 유지해 주세요.</div>
+        <span class="tm">${now()}</span></div>`), 2200);
+      return;
+    }
+    const f = FAQ.find(x => hit(x.k));
+    nurse(f ? f.a : '확인해서 곧 알려드리겠습니다. 사진으로 봐야 하는 것이면 📎로 첨부해 주세요.');
+  }, 1200);
+}
+
+/* ═══════════ 토스트 ═══════════ */
+let _tt;
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(_tt); _tt = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+onEnter('splash');
+</script>
+</body>
+</html>
