@@ -2,9 +2,18 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
-<meta name="theme-color" content="#2671EA">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
 <title>SKIN DOC — 피부질환 경과 체크</title>
+<meta name="description" content="시술·질환 경과를 사진과 문진으로 기록해 담당 병원에 전달합니다.">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SKIN DOC">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -15,34 +24,42 @@
   --id:#0F172A;--ink:#1F2937;--sl:#64748B;--st:#94A3B8;
   --ok:#10B981;--att:#F59E0B;--crit:#EF4444;
 }
-html,body{width:100%;height:100%;overflow:hidden}
+html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 body{
   font-family:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;
-  word-break:keep-all;
-  background:
-    radial-gradient(circle at 18% 12%,rgba(38,113,234,.16),transparent 34%),
-    radial-gradient(circle at 82% 88%,rgba(156,192,245,.20),transparent 32%),
-    #E7EBF1;
+  word-break:keep-all;background:#fff;color:var(--ink);
+  -webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
 }
-#page{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-#device{
-  width:402px;height:min(874px,calc(100vh - 40px));max-height:874px;
-  position:relative;background:#fff;border-radius:52px;overflow:hidden;isolation:isolate;
-  box-shadow:0 36px 90px rgba(15,23,42,.30),0 0 0 1.5px rgba(15,23,42,.18),inset 0 0 0 1px rgba(255,255,255,.75);
-  -ms-overflow-style:none;scrollbar-width:none;flex:0 0 auto;
+/* 길게 눌렀을 때 글자가 잡히면 안 되는 조작부만 선택 금지.
+   전화번호·원장 메모·상담 내용은 환자가 복사할 수 있어야 합니다. */
+button,.tab,.tl,.qchip,.hi-item,.pr-row,.abar,.tabs,.faq,.stepbar,.ob-dots,.sess .lb
+{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+
+/* 앱 컨테이너 = 뷰포트 전체.
+   키보드가 올라오면 JS가 --apph 를 실제 보이는 높이로 줄입니다(iOS 대응). */
+#app{
+  position:relative;width:100%;max-width:480px;margin:0 auto;
+  height:100vh;height:100dvh;height:var(--apph,100dvh);
+  background:#fff;overflow:hidden;isolation:isolate;
 }
-#device::-webkit-scrollbar{display:none}
-#di{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:126px;height:36px;
-  background:#000;border-radius:20px;z-index:500;pointer-events:none}
+/* 데스크톱(발표용 노트북)에서 열었을 때만 좌우 경계선. 기기 목업은 쓰지 않습니다. */
+@media (min-width:481px){
+  body{background:#EEF2F7}
+  #app{box-shadow:0 0 0 1px rgba(15,23,42,.10)}
+}
 
 /* SCREENS */
 .scr{position:absolute;inset:0;width:100%;height:100%;display:none;flex-direction:column;
   background:#fff;overflow:hidden;transform:translateX(100%);will-change:transform}
 .scr.on{display:flex;transform:translateX(0);z-index:10}
-.s-top{height:59px;flex-shrink:0}
-.s-bot{height:34px;flex-shrink:0}
+/* 브라우저에서는 0, 홈 화면에 추가한 standalone 상태에서는 노치/홈바 높이만큼 */
+.s-top{height:env(safe-area-inset-top,0px);flex-shrink:0}
+.s-bot{height:env(safe-area-inset-bottom,0px);flex-shrink:0}
+.tabspacer{height:calc(58px + env(safe-area-inset-bottom,0px));flex-shrink:0}
 .scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
-  overscroll-behavior:contain;padding-bottom:88px;scrollbar-width:none}
+  overscroll-behavior:contain;scrollbar-width:none;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .scroll::-webkit-scrollbar{display:none}
 .px16{padding-left:16px;padding-right:16px}
 
@@ -57,7 +74,9 @@ body{
 .ibtn svg{width:20px;height:20px}
 
 /* TAB BAR */
-.tabs{position:absolute;bottom:0;left:0;right:0;height:58px;display:flex;z-index:900;
+.tabs{position:absolute;bottom:0;left:0;right:0;display:flex;z-index:900;
+  height:calc(58px + env(safe-area-inset-bottom,0px));
+  padding-bottom:env(safe-area-inset-bottom,0px);
   background:#fff;border-top:1px solid var(--hls);box-shadow:0 -8px 24px rgba(15,23,42,.06)}
 .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   cursor:pointer;border:none;background:none;color:var(--st);font-family:inherit;transition:color .15s}
@@ -148,11 +167,12 @@ body{
 .qchip.on{background:var(--p);border-color:var(--p);color:#fff;box-shadow:0 8px 18px rgba(38,113,234,.22)}
 .qchip.warn.on{background:var(--crit);border-color:var(--crit);box-shadow:0 8px 18px rgba(239,68,68,.22)}
 .memo{width:100%;min-height:84px;border:1.4px solid #E1E7EF;border-radius:14px;padding:12px 14px;
-  font-family:inherit;font-size:13.5px;color:var(--ink);outline:none;resize:none;line-height:1.6}
+  font-family:inherit;font-size:16px;color:var(--ink);outline:none;resize:none;line-height:1.6}
 .memo:focus{border-color:var(--p)}
-.footer{position:absolute;bottom:58px;left:0;right:0;z-index:800;background:#fff;
-  border-top:1px solid var(--hls);padding:12px 16px 14px;display:flex;flex-direction:column;gap:8px}
-.footer.nobar{bottom:0;padding-bottom:34px}
+.footer{position:absolute;bottom:calc(58px + env(safe-area-inset-bottom,0px));left:0;right:0;
+  z-index:800;background:#fff;border-top:1px solid var(--hls);padding:12px 16px 14px;
+  display:flex;flex-direction:column;gap:8px}
+.footer.nobar{bottom:0;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
 
 /* 사진 자리 (실제 환자 사진 대체) */
 .pho{position:relative;overflow:hidden;background:
@@ -212,7 +232,7 @@ body{
 
 /* 카메라 */
 #camera{background:#0A0A0A;z-index:950}
-.cam-safe{height:59px;background:#0A0A0A;flex-shrink:0}
+.cam-safe{height:env(safe-area-inset-top,0px);background:#0A0A0A;flex-shrink:0}
 .cam-bar{height:48px;display:flex;align-items:center;padding:0 12px;background:#0A0A0A;flex-shrink:0}
 .cam-ibtn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;
   border-radius:50%;border:none;cursor:pointer;background:rgba(255,255,255,.15);color:#fff}
@@ -248,7 +268,7 @@ body{
   border:none;cursor:pointer;color:#fff;font-size:18px;margin:0 auto 6px;display:flex;
   align-items:center;justify-content:center}
 .cam-side button.off{background:rgba(255,255,255,.08);color:rgba(255,255,255,.4)}
-.cam-safe-bot{height:34px;background:#0A0A0A;flex-shrink:0}
+.cam-safe-bot{height:calc(8px + env(safe-area-inset-bottom,0px));background:#0A0A0A;flex-shrink:0}
 
 /* 리스트 행 */
 .hi-item{display:flex;align-items:center;gap:13px;padding:14px 16px;background:#fff;border-radius:16px;
@@ -290,18 +310,16 @@ body{
   box-shadow:0 4px 20px rgba(0,0,0,.25)}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-@media(max-width:440px){
-  #page{padding:14px}
-  #device{width:min(402px,calc(100vw - 28px));height:min(874px,calc(100dvh - 28px));border-radius:42px}
-  #di{top:10px;width:118px;height:34px}
+/* 아주 좁은 기기에서 여백 축소 */
+@media(max-width:359px){
+  .px16{padding-left:13px;padding-right:13px}
+  .qsection{margin-left:13px;margin-right:13px;padding:16px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div id="page">
-<div id="device">
-<div id="di"></div>
+<div id="app">
 
 <!-- 로고 심볼 정의 + 아이콘 -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -393,13 +411,13 @@ body{
 .faq button{flex-shrink:0;height:34px;padding:0 14px;border-radius:9999px;background:#fff;
   border:1.4px solid var(--hl);font-family:inherit;font-size:12.5px;font-weight:700;color:#334155;cursor:pointer}
 .faq button:active{background:var(--sf)}
-.chat-input{flex-shrink:0;background:#fff;border-top:1px solid var(--hls);padding:10px 12px 12px;
+.chat-input{flex-shrink:0;background:#fff;border-top:1px solid var(--hls);padding:10px 12px;
   display:flex;align-items:flex-end;gap:8px}
 .chat-input .att{width:40px;height:40px;border-radius:50%;background:var(--sf);border:none;flex-shrink:0;
   cursor:pointer;font-size:17px;color:var(--sl)}
-.chat-input textarea{flex:1;min-height:40px;max-height:88px;border:1.4px solid var(--hl);
-  border-radius:20px;padding:10px 14px;font-family:inherit;font-size:14px;color:var(--ink);
-  outline:none;resize:none;line-height:1.5}
+.chat-input textarea{flex:1;min-height:42px;max-height:88px;border:1.4px solid var(--hl);
+  border-radius:21px;padding:10px 14px;font-family:inherit;font-size:16px;color:var(--ink);
+  outline:none;resize:none;line-height:1.4}
 .chat-input textarea:focus{border-color:var(--p)}
 .chat-input .send{width:40px;height:40px;border-radius:50%;background:var(--p);border:none;
   color:#fff;flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
@@ -569,6 +587,16 @@ body{
         <span style="font-size:13px;line-height:1.2">ℹ️</span>
         <p class="info-banner-text">SKIN DOC은 진단하지 않습니다. 기록을 정리해 병원에 전달하고, 약을 바꿀지·다시 올지는 담당 의사가 판단합니다.</p>
       </div>
+    </div>
+
+    <div class="card" id="a2hs" style="display:none;align-items:center;gap:11px;margin-bottom:12px;padding:14px 16px">
+      <span style="font-size:19px;flex-shrink:0">📲</span>
+      <div style="flex:1;min-width:0">
+        <p style="font-size:13.5px;font-weight:800;color:var(--id);letter-spacing:-.02em">홈 화면에 추가해 두세요</p>
+        <p id="a2hs-how" style="font-size:12px;color:var(--sl);font-weight:600;line-height:1.5;margin-top:3px"></p>
+      </div>
+      <button id="a2hs-btn" onclick="installApp()" style="display:none;flex-shrink:0;background:var(--p);color:#fff;border:none;border-radius:9999px;padding:9px 15px;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer">추가</button>
+      <button onclick="hideA2HS()" aria-label="닫기" style="flex-shrink:0;background:none;border:none;color:var(--st);font-size:15px;cursor:pointer;padding:4px">✕</button>
     </div>
 
     <div class="hero" onclick="go('guide')">
@@ -796,7 +824,7 @@ body{
     </div>
     <div style="width:100%;display:flex;flex-direction:column;gap:9px;margin-top:12px">
       <button class="btn btn-p" onclick="reshoot()">윤곽 켜고 다시 찍기</button>
-      <button class="btn btn-g" onclick="go('check')">이 사진으로 보내기</button>
+      <button class="btn btn-g" onclick="go('check',true)">이 사진으로 보내기</button>
     </div>
   </div>
   <div class="s-bot"></div>
@@ -918,7 +946,7 @@ body{
     </div>
   </div>
   <div class="footer nobar" style="background:var(--sf)">
-    <button class="btn btn-p" onclick="go('sending')">병원에 보내기</button>
+    <button class="btn btn-p" onclick="go('sending',true)">병원에 보내기</button>
   </div>
 </div>
 
@@ -1187,7 +1215,7 @@ body{
     <textarea id="chat-in" rows="1" placeholder="궁금한 점을 물어보세요" oninput="onChatType(this)"></textarea>
     <button class="send" id="chat-send" onclick="sendFromInput()" disabled><svg><use href="#i-send"/></svg></button>
   </div>
-  <div style="height:58px;flex-shrink:0"></div>
+  <div class="tabspacer"></div>
 </div>
 
 <!-- ══════════════ 회신 · 유지 ══════════════ -->
@@ -1380,8 +1408,7 @@ body{
   <button class="tab" data-t="profile" onclick="goTab('profile')"><svg><use href="#i-user"/></svg><span class="tl">내 정보</span></button>
 </nav>
 
-</div><!-- /#device -->
-</div><!-- /#page -->
+</div><!-- /#app -->
 
 <script>
 /* ═══════════ 화면 전환 ═══════════ */
@@ -1417,16 +1444,32 @@ function _trans(outId, inId, inFrom, outTo){
   }, DUR + 10);
   return true;
 }
-function go(id){
+/* replace=true : 자동으로 넘어가는 중간 화면(로딩·검사·전송)은 히스토리에 남기지 않습니다.
+   그래야 기기 뒤로가기를 눌렀을 때 로딩 화면으로 되돌아가 무한 반복되지 않습니다. */
+function go(id, replace){
   const cur = _hist[_hist.length - 1];
   if (cur === id) return;
-  if (_trans(cur, id, 'translateX(100%)', 'translateX(-28%)')) _hist.push(id);
+  if (!_trans(cur, id, 'translateX(100%)', 'translateX(-28%)')) return;
+  if (replace){
+    _hist[_hist.length - 1] = id;
+    history.replaceState({ sd:id }, '');
+  } else {
+    _hist.push(id);
+    history.pushState({ sd:id }, '');
+  }
 }
+/* 화면 안의 ← 버튼도 브라우저 히스토리를 통해 돌아갑니다.
+   기기 뒤로가기 제스처와 동작이 완전히 같아집니다. */
 function back(){
   if (_hist.length <= 1 || _lock) return;
-  const cur = _hist.pop(), prev = _hist[_hist.length - 1];
-  _trans(cur, prev, 'translateX(-28%)', 'translateX(100%)');
+  history.back();
 }
+function _backVisual(){
+  if (_hist.length <= 1 || _lock) return false;
+  const cur = _hist.pop(), prev = _hist[_hist.length - 1];
+  return _trans(cur, prev, 'translateX(-28%)', 'translateX(100%)');
+}
+window.addEventListener('popstate', () => { _backVisual(); });
 function goTab(id){
   if (_lock) return;
   const cur = document.querySelector('.scr.on');
@@ -1436,6 +1479,7 @@ function goTab(id){
   inn.classList.add('on');
   const sc = inn.querySelector('.scroll'); if (sc) sc.scrollTop = 0;
   _hist = [id];
+  history.replaceState({ sd:id }, '');
   syncChrome(id);
   onEnter(id);
 }
@@ -1446,7 +1490,7 @@ function later(fn, ms){ _timers.push(setTimeout(fn, ms)); }
 function onEnter(id){
   _timers.forEach(clearTimeout); _timers = [];
 
-  if (id === 'splash') later(() => go('onboard'), 1500);
+  if (id === 'splash') later(() => go('onboard', true), 1500);
 
   if (id === 'camera'){
     document.getElementById('cam-count').textContent = _shots + 1;
@@ -1482,22 +1526,22 @@ function onEnter(id){
         document.getElementById('ls3s').style.color = 'var(--crit)';
         document.getElementById('ls3s').textContent = '확인 못 함';
       }, 1950);
-      later(() => go('q-fail'), 2500);
-    } else later(() => go('q-pass'), 2500);
+      later(() => go('q-fail', true), 2500);
+    } else later(() => go('q-pass', true), 2500);
   }
 
   if (id === 'q-pass'){
     const p = document.getElementById('qpass-prog');
     p.style.width = '0';
     later(() => p.style.width = '100%', 120);
-    later(() => go('check'), 1700);
+    later(() => go('check', true), 1700);
   }
 
   if (id === 'sending'){
     const p = document.getElementById('send-prog');
     p.style.width = '0';
     later(() => p.style.width = '100%', 150);
-    later(() => go('sent'), 1500);
+    later(() => go('sent', true), 1500);
   }
 
   if (id === 'trend'){
@@ -1543,7 +1587,7 @@ function shoot(){
     return;
   }
   _shots = 0;
-  go('q-loading');
+  go('q-loading', true);
 }
 
 /* ═══════════ 문진 ═══════════ */
@@ -1678,6 +1722,60 @@ function toast(msg){
   clearTimeout(_tt); _tt = setTimeout(() => t.classList.remove('show'), 2200);
 }
 
+/* ═══════════ 모바일 웹 런타임 ═══════════ */
+
+/* 1) iOS 100vh 문제 + 키보드 대응
+   URL 바가 접히며 생기는 잔떨림은 무시하고, 키보드가 올라온 경우(120px 이상 축소)에만
+   앱 높이를 실제 보이는 높이로 줄입니다. 하단 고정 버튼·입력창이 가려지지 않습니다. */
+function syncAppHeight(){
+  const vv = window.visualViewport;
+  if (!vv) return;
+  const hidden = window.innerHeight - vv.height;
+  const root = document.documentElement;
+  if (hidden > 120) root.style.setProperty('--apph', vv.height + 'px');
+  else root.style.removeProperty('--apph');
+}
+if (window.visualViewport){
+  window.visualViewport.addEventListener('resize', syncAppHeight);
+  window.visualViewport.addEventListener('scroll', syncAppHeight);
+}
+window.addEventListener('orientationchange', () => setTimeout(syncAppHeight, 250));
+
+/* 2) 홈 화면에 추가 안내 (설치 마찰 없이 재방문을 만드는 장치) */
+let _prompt = null;
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function isStandalone(){
+  return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+}
+function hideA2HS(){ const e = document.getElementById('a2hs'); if (e) e.style.display = 'none'; }
+function installApp(){
+  if (!_prompt) return;
+  _prompt.prompt();
+  _prompt.userChoice.then(() => { _prompt = null; hideA2HS(); }).catch(() => {});
+}
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); _prompt = e;
+  const b = document.getElementById('a2hs-btn'); if (b) b.style.display = 'block';
+});
+(function initA2HS(){
+  if (isStandalone()) return;
+  const box = document.getElementById('a2hs'), how = document.getElementById('a2hs-how');
+  if (!box) return;
+  how.textContent = isIOS
+    ? '사파리 아래 공유 버튼 → ‘홈 화면에 추가’'
+    : '브라우저 메뉴 → ‘홈 화면에 추가’';
+  box.style.display = 'flex';
+})();
+
+/* 3) 서비스워커 — 네트워크 우선.
+   캐시 우선으로 하면 파일을 고쳐 올려도 예전 화면이 계속 떠서, 팀이 수정하는 동안 혼란이 생깁니다. */
+if ('serviceWorker' in navigator){
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+
+history.replaceState({ sd:'splash' }, '');
+syncAppHeight();
 onEnter('splash');
 </script>
 </body>

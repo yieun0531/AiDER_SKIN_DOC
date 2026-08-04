@@ -1,0 +1,18 @@
+{
+  "name": "SKIN DOC — 피부질환 경과 체크",
+  "short_name": "SKIN DOC",
+  "description": "시술·질환 경과를 사진과 문진으로 기록해 담당 병원에 전달합니다. 진단은 하지 않습니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
